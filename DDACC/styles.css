@@ -1,0 +1,852 @@
+/* ==========================================================================
+   DDACC — Proposal for Macomb Community College Libraries
+   Faithful HTML/CSS recreation of the 16-page US Letter proposal PDF.
+   Edit CSS variables below to adjust the entire document's palette & fonts.
+   ========================================================================== */
+
+:root {
+  /* Core Palette (extracted directly from PDF) */
+  --navy: #0f2a44;
+  --navy-mid: #33506e;
+  --ink: #1c2534;
+  --muted: #555555;
+  --footer-gray: #8a8a8a;
+  --rule-gray: #dddddd;
+  --card-border: #d5dde6;
+  --table-stripe: #f4f6f9;
+
+  /* Accent Gold / Amber */
+  --gold: #c9a227;
+  --gold-kicker: #8a6d00;
+  --gold-bright: #e8c84a;
+  --gold-bg: #fff8e1;
+  --gold-border: #e6cf7a;
+
+  /* Accent Navy Callout */
+  --navy-bg: #eef3f8;
+  --navy-border: #b9c9da;
+  --navy-light-text: #dbe6f2;
+
+  /* Accent Forest Green Callout */
+  --green: #2e7d32;
+  --green-bg: #eef5ee;
+  --green-border: #a8c8a8;
+
+  /* Typography */
+  --font-serif: 'Noto Serif', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Liberation Sans', 'Arimo', Arial, Helvetica, sans-serif;
+
+  /* Sheet Dimensions (US Letter: 612pt x 792pt = 8.5in x 11in) */
+  --page-w: 8.5in;
+  --page-h: 11in;
+  --pad-top: 44pt;
+  --pad-x: 50.4pt;
+  --pad-bottom: 32pt;
+
+  /* Viewer Desk */
+  --desk-bg: #e5e9ef;
+  --toolbar-h: 54px;
+}
+
+/* ---------- Reset & Base ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--desk-bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 10.5pt;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   TOP NAVIGATION & EDITING TOOLBAR (Hidden when printing to PDF)
+   ========================================================================== */
+.doc-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  min-height: var(--toolbar-h);
+  background: rgba(15, 42, 68, 0.96);
+  backdrop-filter: blur(10px);
+  color: #ffffff;
+  border-bottom: 2px solid var(--gold);
+  box-shadow: 0 3px 14px rgba(15, 42, 68, 0.22);
+  padding: 8px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+}
+
+.toolbar-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.toolbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 4px 8px;
+  border-radius: 5px;
+  transition: background 0.15s ease;
+}
+
+.toolbar-brand:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.toolbar-brand .brand-tag {
+  color: var(--gold-bright);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid rgba(232, 200, 74, 0.45);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.toolbar-sep {
+  width: 1px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.tb-select {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 5px;
+  padding: 5px 10px;
+  font-size: 12.5px;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  max-width: 260px;
+}
+
+.tb-select option {
+  background: #0f2a44;
+  color: #ffffff;
+}
+
+.tb-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 5px;
+  padding: 5px 11px;
+  font-size: 12.5px;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.tb-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.tb-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.tb-btn.active {
+  background: var(--gold);
+  color: #0f2a44;
+  border-color: var(--gold-bright);
+}
+
+.tb-btn.primary {
+  background: var(--gold);
+  color: #0f2a44;
+  border-color: var(--gold-bright);
+}
+
+.tb-btn.primary:hover {
+  background: var(--gold-bright);
+}
+
+.tb-btn.edit-active {
+  background: #2e7d32;
+  color: #ffffff;
+  border-color: #66bb6a;
+}
+
+.tb-page-indicator {
+  font-size: 12px;
+  color: var(--navy-light-text);
+  min-width: 72px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.edit-banner {
+  display: none;
+  background: #fff8e1;
+  color: #1c2534;
+  border-bottom: 1px solid #e6cf7a;
+  padding: 8px 18px;
+  text-align: center;
+  font-size: 13px;
+}
+
+body.editing .edit-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+body.editing .page {
+  outline: 2px dashed rgba(46, 125, 50, 0.45);
+  outline-offset: 4px;
+}
+
+body.editing .page-body [contenteditable="true"]:focus {
+  outline: 2px solid var(--gold);
+  border-radius: 3px;
+}
+
+/* ==========================================================================
+   DOCUMENT SHEET CONTAINER & US LETTER PAGES
+   ========================================================================== */
+.document-stage {
+  padding: 28px 16px 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+body.single-page-mode .page {
+  display: none;
+}
+
+body.single-page-mode .page.is-current {
+  display: flex;
+}
+
+.page {
+  width: var(--page-w);
+  height: var(--page-h);
+  min-height: var(--page-h);
+  background: #ffffff;
+  box-shadow: 0 4px 20px rgba(15, 42, 68, 0.14), 0 1px 3px rgba(15, 42, 68, 0.08);
+  padding: var(--pad-top) var(--pad-x) var(--pad-bottom) var(--pad-x);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  scroll-margin-top: calc(var(--toolbar-h) + 18px);
+}
+
+.page-body {
+  flex: 1 1 auto;
+}
+
+/* ==========================================================================
+   EXACT PDF TYPOGRAPHY & COMPONENTS
+   ========================================================================== */
+
+/* Top gold kicker / eyebrow */
+.kicker {
+  font-family: var(--font-sans);
+  font-size: 8.5pt;
+  font-weight: 700;
+  color: var(--gold-kicker);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  line-height: 1.5;
+  margin: 0 0 6pt 0;
+}
+
+/* Page 1 Cover Elements */
+.cover-art-wrap {
+  margin: 8pt 0 6pt 0;
+  border-radius: 6pt;
+  overflow: hidden;
+  width: 100%;
+  height: 252pt;
+}
+
+.cover-art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.art-caption {
+  font-family: var(--font-sans);
+  font-size: 9pt;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.4;
+  margin: 6pt 0 14pt 0;
+}
+
+.cover-title {
+  font-family: var(--font-serif);
+  font-size: 30pt;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.16;
+  margin: 0 0 7pt 0;
+}
+
+.cover-subtitle {
+  font-family: var(--font-serif);
+  font-size: 14pt;
+  font-weight: 400;
+  color: var(--navy-mid);
+  line-height: 1.38;
+  margin: 0 0 11pt 0;
+}
+
+.cover-rule {
+  height: 2.25pt;
+  background: var(--gold);
+  border: none;
+  margin: 0 0 10pt 0;
+}
+
+.cover-meta {
+  font-size: 10.5pt;
+  line-height: 1.54;
+  color: var(--ink);
+  margin: 0 0 13pt 0;
+}
+
+.cover-meta p {
+  margin: 0 0 8pt 0;
+}
+
+.cover-meta p:last-child {
+  margin-bottom: 0;
+}
+
+/* Inner Page Main Headings (Noto Serif 17pt + Gold Rule) */
+.page-title {
+  font-family: var(--font-serif);
+  font-size: 17pt;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.25;
+  margin: 0 0 4pt 0;
+  padding-bottom: 5pt;
+  border-bottom: 1.5pt solid var(--gold);
+}
+
+.page-title.second-title {
+  margin-top: 15pt;
+}
+
+/* Section Subheadings (Liberation Sans Bold 11.5pt) */
+h2.subhead {
+  font-family: var(--font-sans);
+  font-size: 11.5pt;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.35;
+  margin: 13pt 0 6pt 0;
+}
+
+/* Paragraphs */
+p {
+  margin: 0 0 9pt 0;
+  font-size: 10.5pt;
+  line-height: 1.52;
+  color: var(--ink);
+}
+
+.lead-para {
+  margin-top: 7pt;
+  margin-bottom: 9pt;
+}
+
+.muted-inline {
+  font-size: 9pt;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.muted-note {
+  font-size: 9pt;
+  line-height: 1.48;
+  color: var(--muted);
+  margin: 8pt 0 0 0;
+}
+
+/* Lists */
+ul.doc-list {
+  margin: 4pt 0 10pt 0;
+  padding-left: 15pt;
+}
+
+ul.doc-list li {
+  margin: 0 0 5.5pt 0;
+  font-size: 10.5pt;
+  line-height: 1.5;
+  padding-left: 2pt;
+}
+
+ul.doc-list li::marker {
+  color: var(--ink);
+  font-size: 0.85em;
+}
+
+ol.plain-ol {
+  margin: 4pt 0 10pt 0;
+  padding: 0;
+  list-style: none;
+}
+
+ol.plain-ol li {
+  margin: 0 0 5pt 0;
+  font-size: 10.5pt;
+  line-height: 1.5;
+}
+
+/* Blockquote (Page 4 & Page 16) */
+.quote-block {
+  border-left: 3pt solid var(--gold);
+  margin: 13pt 0 13pt 0;
+  padding: 2pt 0 2pt 13pt;
+}
+
+.quote-block p.quote-text {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 12.5pt;
+  line-height: 1.46;
+  color: var(--navy);
+  margin: 0 0 4pt 0;
+}
+
+.quote-block p.quote-text.solo {
+  margin-bottom: 0;
+}
+
+.quote-block .quote-attr {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 9pt;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* Callout Boxes (Gold / Navy / Green) */
+.callout {
+  border-radius: 5.5pt;
+  padding: 10pt 13pt;
+  margin: 12pt 0;
+  font-size: 10.5pt;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.callout p {
+  margin: 0;
+  font-size: 10.5pt;
+  line-height: 1.5;
+}
+
+.callout-gold {
+  background: var(--gold-bg);
+  border: 0.75pt solid var(--gold-border);
+  border-left: 3.5pt solid var(--gold);
+}
+
+.callout-navy {
+  background: var(--navy-bg);
+  border: 0.75pt solid var(--navy-border);
+  border-left: 3.5pt solid var(--navy);
+}
+
+.callout-green {
+  background: var(--green-bg);
+  border: 0.75pt solid var(--green-border);
+  border-left: 3.5pt solid var(--green);
+}
+
+/* Section 2 Shield Artwork (Page 6) */
+.section-art-wrap {
+  margin: 8pt 0 5pt 0;
+  border-radius: 6pt;
+  overflow: hidden;
+  width: 100%;
+  height: 183pt;
+}
+
+.section-art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* Tables */
+table.doc-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 7pt 0 11pt 0;
+  font-size: 9.3pt;
+  line-height: 1.44;
+  color: var(--ink);
+}
+
+table.doc-table thead th {
+  background: var(--navy);
+  color: #ffffff;
+  font-weight: 700;
+  text-align: left;
+  padding: 5.5pt 8pt;
+  vertical-align: top;
+}
+
+table.doc-table tbody td {
+  padding: 5.5pt 8pt;
+  vertical-align: top;
+  border-bottom: 0.75pt solid var(--rule-gray);
+}
+
+table.doc-table tbody tr:nth-child(odd) {
+  background: var(--table-stripe);
+}
+
+table.doc-table tbody tr:nth-child(even) {
+  background: #ffffff;
+}
+
+table.doc-table .col-label {
+  font-weight: 700;
+}
+
+/* Weeks 1-8 Schedule Table Details */
+.session-title {
+  font-weight: 700;
+  display: block;
+  margin-bottom: 2.5pt;
+}
+
+.session-lines {
+  display: block;
+  margin: 0;
+}
+
+.session-lines span {
+  display: block;
+  margin-bottom: 1.5pt;
+}
+
+.take-home {
+  display: block;
+  font-style: italic;
+  margin-top: 3pt;
+}
+
+.week-num {
+  font-weight: 700;
+  display: block;
+  margin-bottom: 1.5pt;
+}
+
+/* Cycle Pills (Page 7: ASK / VERIFY / PUBLISH / TEACH / COMPOUND) */
+.cycle-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5.5pt;
+  margin: 6pt 0 9pt 0;
+}
+
+.cycle-pill {
+  display: inline-block;
+  background: var(--navy);
+  color: #ffffff;
+  font-size: 8pt;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  padding: 3.5pt 9.5pt;
+  border-radius: 999px;
+  line-height: 1;
+}
+
+/* Two-column White Info Cards (Page 8 & Page 14) */
+.two-col-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11pt;
+  margin: 10pt 0 11pt 0;
+}
+
+.info-card {
+  background: #ffffff;
+  border: 0.75pt solid var(--card-border);
+  border-radius: 6pt;
+  padding: 11pt 13pt;
+}
+
+.info-card h3 {
+  font-family: var(--font-sans);
+  font-size: 10.5pt;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 0 0 6pt 0;
+  line-height: 1.3;
+}
+
+.info-card p {
+  font-size: 10.2pt;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.info-card ul.doc-list {
+  margin: 4pt 0 0 0;
+  padding-left: 14pt;
+}
+
+.info-card ul.doc-list li {
+  font-size: 10pt;
+  line-height: 1.46;
+  margin-bottom: 5pt;
+}
+
+.info-card ul.doc-list li:last-child {
+  margin-bottom: 0;
+}
+
+/* Seniors Checklist Card (Page 13) */
+.checklist-card {
+  background: #ffffff;
+  border: 0.75pt solid var(--card-border);
+  border-radius: 6pt;
+  padding: 13pt 15pt;
+  margin: 6pt 0 12pt 0;
+}
+
+.checklist-card .checklist-heading {
+  font-family: var(--font-sans);
+  font-size: 12pt;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 9pt 0;
+}
+
+.checklist-card ol.large-print-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checklist-card ol.large-print-list li {
+  font-size: 12pt;
+  line-height: 1.52;
+  color: var(--ink);
+  margin-bottom: 3pt;
+}
+
+.checklist-card ol.large-print-list li:last-child {
+  margin-bottom: 0;
+}
+
+/* Dark Navy Fraud Handout Card (Page 13) */
+.fraud-card {
+  background: var(--navy);
+  border-radius: 7pt;
+  padding: 17pt 18pt 15pt;
+  margin: 6pt 0 7pt 0;
+  text-align: center;
+}
+
+.fraud-card .fraud-card-title {
+  font-family: var(--font-serif);
+  font-size: 19pt;
+  font-weight: 400;
+  color: #ffffff;
+  letter-spacing: 0.02em;
+  margin: 0 0 9pt 0;
+  line-height: 1.2;
+}
+
+.fraud-card .fraud-card-line {
+  font-family: var(--font-sans);
+  font-size: 10.5pt;
+  line-height: 1.52;
+  color: var(--navy-light-text);
+  margin: 0 0 2.5pt 0;
+}
+
+.fraud-card .fraud-card-line strong {
+  color: var(--navy-light-text);
+  font-weight: 700;
+}
+
+.fraud-card .fraud-card-footer {
+  font-family: var(--font-sans);
+  font-size: 9pt;
+  line-height: 1.45;
+  color: var(--gold-bright);
+  margin: 8pt 0 0 0;
+}
+
+/* Signature Blocks */
+.letter-signatures {
+  margin-top: 22pt;
+}
+
+.letter-sig-block {
+  margin-bottom: 18pt;
+}
+
+.letter-sig-line {
+  display: inline-block;
+  width: 175pt;
+  border-bottom: 0.85pt solid var(--ink);
+  margin-bottom: 5pt;
+}
+
+.closing-signatures {
+  margin-top: 38pt;
+}
+
+.closing-sig-row {
+  border-top: 0.75pt solid #333333;
+  padding-top: 4.5pt;
+  margin-bottom: 36pt;
+  font-size: 9pt;
+  color: var(--muted);
+}
+
+.closing-sig-row:last-child {
+  margin-bottom: 18pt;
+}
+
+/* Page Footer */
+.page-footer {
+  border-top: 0.75pt solid var(--rule-gray);
+  padding-top: 5pt;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-sans);
+  font-size: 8pt;
+  color: var(--footer-gray);
+  line-height: 1.2;
+  margin-top: 10pt;
+}
+
+/* ==========================================================================
+   RESPONSIVE VIEWPORT SCALING (Phones & Small Tablets)
+   Keeps exact PDF proportions while fitting cleanly on smaller viewports.
+   ========================================================================== */
+@media screen and (max-width: 860px) {
+  .document-stage {
+    padding: 14px 8px 40px;
+    gap: 16px;
+  }
+
+  .page {
+    width: 100%;
+    height: auto;
+    min-height: auto;
+    padding: 26px 20px 22px;
+    overflow: visible;
+  }
+
+  .cover-art-wrap {
+    height: 220px;
+  }
+
+  .section-art-wrap {
+    height: 180px;
+  }
+
+  .cover-title {
+    font-size: 24pt;
+  }
+
+  .two-col-cards {
+    grid-template-columns: 1fr;
+  }
+
+  table.doc-table {
+    font-size: 8.8pt;
+  }
+}
+
+/* ==========================================================================
+   PRINT / SAVE AS PDF (Exact 16-Page US Letter Output)
+   ========================================================================== */
+@page {
+  size: letter;
+  margin: 0;
+}
+
+@media print {
+  html, body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .no-print,
+  .doc-toolbar,
+  .edit-banner {
+    display: none !important;
+  }
+
+  .document-stage {
+    padding: 0 !important;
+    gap: 0 !important;
+    display: block !important;
+  }
+
+  .page,
+  body.single-page-mode .page {
+    display: flex !important;
+    width: 8.5in !important;
+    height: 11in !important;
+    min-height: 11in !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    outline: none !important;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+}
