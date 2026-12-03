@@ -3,1102 +3,286 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DDACC Proposal — AI, Safety &amp; Community | Macomb Community College Libraries</title>
-  <meta name="description" content="AI, Safety & Community: A Free Community Learning Series proposed for the Library Enrichment Programs of Macomb Community College by Detroit Digital Artist Conference Convention (DDACC).">
+  <title>DDACC — Detroit Digital Artist Convention &amp; Conference | The Love Collective</title>
+  <meta name="description" content="Detroit Digital Artist Convention & Conference (DDACC) — The Love Collective. Grassroots creative-technology initiative and community skill hub across Southeast Michigan.">
 
-  <!-- Fonts matching the PDF (Noto Serif + Arimo/Liberation Sans) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="home.css">
 </head>
 <body>
 
-  <!-- ==================== VIEWER / EDITOR TOOLBAR (HIDDEN ON PRINT) ==================== -->
-  <header class="doc-toolbar no-print" role="banner">
-    <div class="toolbar-group">
-      <a href="/" class="toolbar-brand" title="Back to lumbros.me">
-        <span>&larr; lumbros.me</span>
-        <span class="brand-tag">DDACC Proposal</span>
-      </a>
-      <span class="toolbar-sep" aria-hidden="true"></span>
-      <label for="pageSelect" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;">Jump to page</label>
-      <select id="pageSelect" class="tb-select" aria-label="Jump to proposal page">
-        <option value="1">Page 1 — Cover</option>
-        <option value="2">Page 2 — Cover Letter</option>
-        <option value="3">Page 3 — At a Glance</option>
-        <option value="4">Page 4 — Sec 1: About DDACC</option>
-        <option value="5">Page 5 — Sec 1: Why Now &amp; Why a Library</option>
-        <option value="6">Page 6 — Sec 2: What the Community Gains</option>
-        <option value="7">Page 7 — Sec 2c: Connection to Resources</option>
-        <option value="8">Page 8 — Sec 3: The 2-Month Plan</option>
-        <option value="9">Page 9 — Sec 3: Weeks 1–4</option>
-        <option value="10">Page 10 — Sec 3: Weeks 5–8</option>
-        <option value="11">Page 11 — Sec 4: AI For Everyone Outline</option>
-        <option value="12">Page 12 — Sec 4: Fraud Shield Checklist</option>
-        <option value="13">Page 13 — Sec 4: Seniors For AI + Handout</option>
-        <option value="14">Page 14 — Sec 5 &amp; 6: Logistics &amp; Measurement</option>
-        <option value="15">Page 15 — Sec 7: Guardrails</option>
-        <option value="16">Page 16 — Closing &amp; Contact</option>
-      </select>
-    </div>
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="site-nav" role="banner">
+    <div class="nav-inner">
+      <div class="nav-left">
+        <a href="/" class="nav-back" title="Return to lumbros.me">&larr; lumbros.me</a>
+        <a href="/DDACC/" class="nav-brand">
+          <span class="nav-brand-dot" aria-hidden="true"></span>
+          <span>DDACC // U+29B8</span>
+        </a>
+      </div>
 
-    <div class="toolbar-group">
-      <button type="button" id="prevPageBtn" class="tb-btn" title="Previous page">&lsaquo; Prev</button>
-      <span id="pageIndicator" class="tb-page-indicator">Page 1 / 16</span>
-      <button type="button" id="nextPageBtn" class="tb-btn" title="Next page">Next &rsaquo;</button>
-      <span class="toolbar-sep" aria-hidden="true"></span>
-      <button type="button" id="modeToggleBtn" class="tb-btn" title="Toggle between scrolling all 16 pages or viewing one page at a time">Single Page</button>
-      <button type="button" id="editToggleBtn" class="tb-btn" title="Click any text on the pages to edit in place">Edit Text</button>
-      <button type="button" id="printBtn" class="tb-btn primary" title="Print or Save as 16-page Letter PDF">Print / Save PDF</button>
+      <nav class="nav-links" aria-label="DDACC Navigation">
+        <a href="/DDACC/" class="nav-link active">Overview</a>
+        <a href="#pillars" class="nav-link">Two Pillars</a>
+        <a href="#projects" class="nav-link">Proposals &amp; Packets</a>
+
+        <!-- Dedicated Proposals & Packets Dropdown Menu -->
+        <div class="nav-dropdown" id="proposalsDropdown">
+          <button type="button" class="nav-dropdown-btn" aria-haspopup="true" aria-expanded="false" id="proposalsMenuBtn">
+            <span>Community Proposals &#9662;</span>
+          </button>
+          <div class="nav-dropdown-menu" role="menu">
+            <a href="/DDACC/mcc-library-proposal/" class="dropdown-item" role="menuitem">
+              <span class="dropdown-item-title">01. MCC Libraries Proposal</span>
+              <span class="dropdown-item-sub">16 Pages &bull; AI, Safety &amp; Community Series</span>
+            </a>
+            <a href="/DDACC/chandler-park-fieldhouse/" class="dropdown-item" role="menuitem">
+              <span class="dropdown-item-title">02. Chandler Park Fieldhouse Packet</span>
+              <span class="dropdown-item-sub">3 Pages &bull; East Side Youth Creative Tech Lab</span>
+            </a>
+          </div>
+        </div>
+      </nav>
     </div>
   </header>
 
-  <div class="edit-banner no-print" role="status">
-    <strong>Edit Mode Active:</strong> Click any text directly on the 16 pages to revise copy. When ready, download your updated HTML or print to PDF.
-    <button type="button" id="downloadHtmlBtn" class="tb-btn primary" style="padding:4px 10px;">Download Updated HTML</button>
-    <button type="button" id="resetEditsBtn" class="tb-btn" style="background:#0f2a44;color:#fff;padding:4px 10px;">Reset Edits</button>
-  </div>
-
-  <!-- ==================== 16-PAGE PROPOSAL DOCUMENT ==================== -->
-  <main class="document-stage" id="proposalDocument">
-
-    <!-- ==================== PAGE 1: COVER ==================== -->
-    <section class="page is-current" id="page-1" data-page="1">
-      <div class="page-body">
-        <p class="kicker">Detroit Digital Artist Conference Convention &nbsp;|&nbsp; A Volunteer Community Proposal</p>
-
-        <div class="cover-art-wrap">
-          <img src="assets/cover-art.jpg" alt="Intergenerational group of neighbours gathered around a glowing open book in a warm library" class="cover-art">
-        </div>
-        <p class="art-caption">Cover art created for this proposal by DDACC. Knowledge, shared, becomes light for everyone at the table.</p>
-
-        <h1 class="cover-title">AI, Safety &amp; Community</h1>
-        <p class="cover-subtitle">
-          A Free Community Learning Series<br>
-          Proposed for the Library Enrichment Programs<br>
-          of Macomb Community College
-        </p>
-
-        <hr class="cover-rule">
-
-        <div class="cover-meta">
-          <p>
-            <strong>Presented to:</strong> The Librarian and the Digital Librarian,<br>
-            Macomb Community College Libraries
-          </p>
-          <p>
-            <strong>Presented by:</strong> Detroit Digital Artist Conference Convention (DDACC)<br>
-            Lum Kourlos, Founder and Presenter &nbsp;|&nbsp; Robert &ldquo;Bob&rdquo; Pelloni, Co-Presenter <span class="muted-inline">[TO CONFIRM BY LUM]</span>
-          </p>
-          <p>
-            <strong>Date:</strong> December 2026 &nbsp;&bull;&nbsp; <strong>Cost:</strong> No cost to the College or to attendees. 100% free, volunteer-led.
-          </p>
+  <main>
+    <!-- ==================== HERO: INTERACTIVE LOGO + IDENTITY ==================== -->
+    <section class="hero">
+      <div class="container">
+        <div class="logo-stage">
+          <a href="#projects" class="interactive-logo-card" id="ddaccInteractiveLogo" title="Explore DDACC Proposals & Community Projects">
+            <div class="logo-card-inner">
+              <img src="assets/ddacc-logo.jpg" alt="DDACC — Detroit Digital Artist Convention & Conference — The Love Collective Logo">
+              <div class="logo-spotlight" aria-hidden="true"></div>
+              <div class="logo-scanline" aria-hidden="true"></div>
+              <span class="logo-hint">&gt;_ EXPLORE PROPOSALS &darr;</span>
+            </div>
+          </a>
         </div>
 
-        <div class="callout callout-gold">
-          <p>
-            <strong>Status &mdash; please read first:</strong> This is a proposal prepared for review. It has <strong>not yet been sent</strong> by DDACC outside this package, and no dates, rooms, or listings are confirmed. Every item that needs the librarians&rsquo; decision is marked <strong>[TO CONFIRM WITH MCC]</strong>. DDACC will work entirely around the library schedule.
-          </p>
-        </div>
-      </div>
-
-      <footer class="page-footer">
-        <span>DDACC &mdash; Proposal for Macomb Community College Libraries</span>
-        <span>Cover</span>
-      </footer>
-    </section>
-
-    <!-- ==================== PAGE 2: COVER LETTER ==================== -->
-    <section class="page" id="page-2" data-page="2">
-      <div class="page-body">
-        <p class="kicker">Cover Letter</p>
-        <h1 class="page-title">Dear Librarian and Digital Librarian,</h1>
-
-        <p class="lead-para">December 2026</p>
-
-        <p>Thank you for reading this proposal, and for the work your libraries do every day for Macomb County.</p>
-
-        <p>
-          We are DDACC &mdash; the <strong>Detroit Digital Artist Conference Convention</strong> &mdash; a nonprofit in formation, founded here in Macomb County by two digital artists and neighbours. We are not a business pitch. DDACC is kept entirely separate from any company, and everything in this proposal is <strong>free, volunteer-led, and non-commercial:</strong> no selling, no promotion, no sign-ups for paid services &mdash; in the room, in the handouts, or afterwards.
-        </p>
-
-        <p>
-          Our standing commitment is simple, and we already hold ourselves to it: <strong>two hours a week of high-end technology help for kids and adults of any age, plus two additional hours a week with seniors,</strong> teaching artificial intelligence and online security, and helping people organise their everyday lives with more confidence.
-        </p>
-
-        <p>
-          We are writing to Macomb Community College Libraries for three reasons. First, your <strong>Library Enrichment Programs</strong> &mdash; open to everyone, intended to expand the educational experience and make people think, free unless otherwise noted &mdash; are exactly the home this work belongs in. Second, the College mission, <em>&ldquo;transforming lives and communities through the power of education, enrichment and economic development,&rdquo;</em> is the same ground we stand on. Third, your libraries are trusted, and trust is the whole subject: AI is arriving faster than public understanding, and fraud is using it to target Macomb residents &mdash; especially seniors &mdash; by text, email, phone, and now cloned voices and fake photographs. People need a calm, trusted place to learn how to protect themselves. That place is a library.
-        </p>
-
-        <p>
-          <strong>What we offer:</strong> a complete <strong>two-month learning series</strong> (pages 8&ndash;10), built on our standing rhythm of one 2-hour community session and one 2-hour seniors session each week &mdash; 16 sessions in total &mdash; with the full curriculum <strong>preloaded in this package</strong> (pages 11&ndash;13) for your review before anything is taught. The order is deliberate: <strong>security first, especially fraud; then the knowledge AI can give to help daily life; then connection to real community resources</strong> &mdash; including your own libraries.
-        </p>
-
-        <p>
-          <strong>Our ask is modest:</strong> a 30-minute meeting with you both, and &mdash; if you judge it a fit &mdash; a pilot slot in the Enrichment Programs calendar at a time that suits the library. Dates, rooms, and class sizes are yours to set. All content is yours to review and approve first.
-        </p>
-
-        <p>With gratitude for your consideration,</p>
-
-        <div class="letter-signatures">
-          <div class="letter-sig-block">
-            <span class="letter-sig-line" aria-hidden="true"></span><br>
-            <strong>Lum Kourlos</strong>, Founder, DDACC<br>
-            586-744-3333 &nbsp;|&nbsp; lumkourlos@gmail.com
+        <div class="hero-copy">
+          <div class="status-pill">
+            <span>&gt;_</span>
+            <span>drwxr-xr-x &nbsp;love_collective &nbsp;detroit_mi &nbsp;[EST. 2026]</span>
           </div>
 
-          <div class="letter-sig-block">
-            <span class="letter-sig-line" aria-hidden="true"></span><br>
-            <strong>Robert &ldquo;Bob&rdquo; Pelloni</strong>, Co-Founder, DDACC <span class="muted-inline">[TO CONFIRM BY LUM &mdash; signature and co-presenter listing]</span>
+          <h1 class="hero-title">Detroit Digital Artist Convention &amp; Conference (DDACC) &mdash; The Love Collective</h1>
+
+          <p class="hero-desc">
+            Founded by Detroit and Macomb County creators <strong>Lumbros &ldquo;Lum&rdquo; Kourlos</strong>, <strong>Robert Matthew Pelloni (&ldquo;Bob&rdquo;)</strong>, and <strong>Haralambous &ldquo;Harry&rdquo; Kourlos</strong>, DDACC is a grassroots creative-technology initiative and community skill hub designed to close the digital divide across Southeast Michigan.
+          </p>
+
+          <div class="hero-actions">
+            <a href="/DDACC/mcc-library-proposal/" class="btn btn-cyan">
+              <span>MCC Libraries Proposal (16 Pages)</span>
+              <span>&rarr;</span>
+            </a>
+            <a href="/DDACC/chandler-park-fieldhouse/" class="btn btn-violet">
+              <span>Chandler Park Fieldhouse Packet (3 Pages)</span>
+              <span>&rarr;</span>
+            </a>
           </div>
         </div>
       </div>
-
-      <footer class="page-footer">
-        <span>DDACC &mdash; Proposal for Macomb Community College Libraries</span>
-        <span>Page 2 &bull; Cover letter</span>
-      </footer>
     </section>
 
-    <!-- ==================== PAGE 3: AT A GLANCE ==================== -->
-    <section class="page" id="page-3" data-page="3">
-      <div class="page-body">
-        <p class="kicker">At a Glance</p>
-        <h1 class="page-title">The proposal on one page</h1>
-
-        <table class="doc-table">
-          <thead>
-            <tr>
-              <th style="width: 28%;">Item</th>
-              <th style="width: 72%;">Detail</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="col-label">Who</td>
-              <td>DDACC &mdash; Detroit Digital Artist Conference Convention, a nonprofit in formation. Presenters: Lum Kourlos; Robert &ldquo;Bob&rdquo; Pelloni [TO CONFIRM BY LUM].</td>
-            </tr>
-            <tr>
-              <td class="col-label">What</td>
-              <td>An 8-week, 16-session free learning series: each week, one 2-hour Community session + one 2-hour Seniors session (4 volunteer hours per week).</td>
-            </tr>
-            <tr>
-              <td class="col-label">Where</td>
-              <td>Center Campus Library, C Building, Clinton Township (586-286-2104) and/or South Campus Library, J Building, Warren (586-445-7401) &mdash; full addresses on page 16. Campus choice is the librarians&rsquo; [TO CONFIRM WITH MCC].</td>
-            </tr>
-            <tr>
-              <td class="col-label">When</td>
-              <td>Month 1 and Month 2, weekday/time slots [TO BE SET WITH MCC &mdash; DDACC is flexible around the library schedule]. No specific calendar dates are proposed or promised in this package.</td>
-            </tr>
-            <tr>
-              <td class="col-label">Cost</td>
-              <td>Free. No cost to the College or attendees. No selling or promotion of any kind.</td>
-            </tr>
-            <tr>
-              <td class="col-label">Fit</td>
-              <td>Proposed as a Library Enrichment Program: open to everyone, educational, free. MCC Libraries received the 2024 Library Excellence in Access and Diversity (LEAD) Award &mdash; this series is designed for access: large print, slow-pace seniors track, library computers so no one needs a device.</td>
-            </tr>
-            <tr>
-              <td class="col-label">Heart of it</td>
-              <td>1) Security, especially fraud &nbsp; 2) Knowledge AI can give to help daily life &nbsp; 3) Connection to community resources.</td>
-            </tr>
-            <tr>
-              <td class="col-label">Review</td>
-              <td>Full curriculum is preloaded in this package and available in full in advance. Librarians approve content before any session is taught.</td>
-            </tr>
-          </tbody>
-        </table>
-
-        <h2 class="subhead">Contents</h2>
-        <ol class="plain-ol">
-          <li>1. About DDACC and its intentions for the community &mdash; p. 4</li>
-          <li>2. What the community gains: security, knowledge, connection &mdash; pp. 6&ndash;7</li>
-          <li>3. The 2-month plan, week by week &mdash; pp. 8&ndash;10, with visual curriculum map</li>
-          <li>4. Preloaded curriculum preview &mdash; pp. 11&ndash;13</li>
-          <li>5. Logistics: what DDACC gives and asks &mdash; p. 14</li>
-          <li>6. How success is measured and reported &mdash; p. 14</li>
-          <li>7. Guardrails &mdash; p. 15</li>
-          <li>8. Closing and next step &mdash; p. 16</li>
-        </ol>
-
-        <div class="callout callout-navy">
-          <p>
-            <strong>A companion pilot:</strong> DDACC has separately prepared a free 2-hour community pilot and a Seniors For AI course for Clinton-Macomb Public Library Main Library. This MCC proposal stands on its own; MCC librarians will set its shape.
-          </p>
-        </div>
-      </div>
-
-      <footer class="page-footer">
-        <span>DDACC &mdash; Proposal for Macomb Community College Libraries</span>
-        <span>Page 3 &bull; At a glance</span>
-      </footer>
-    </section>
-
-    <!-- ==================== PAGE 4: SECTION 1 — ABOUT DDACC ==================== -->
-    <section class="page" id="page-4" data-page="4">
-      <div class="page-body">
-        <p class="kicker">Section 1</p>
-        <h1 class="page-title">About DDACC &mdash; and its intentions for the community</h1>
-
-        <p class="lead-para">
-          <strong>DDACC &mdash; Detroit Digital Artist Conference Convention &mdash;</strong> is a nonprofit in formation, founded in Macomb County by Lum Kourlos and Robert &ldquo;Bob&rdquo; Pelloni. DDACC is forming as a 501(c) organisation; its exact type and filing status are not yet final, and this proposal makes no claim of filed 501(c)(3) status. DDACC is <strong>kept separate from United Beats LLC</strong> and from any business. It exists for one purpose: community learning, given freely.
-        </p>
-
-        <blockquote class="quote-block">
-          <p class="quote-text">
-            &ldquo;Help everyone &mdash; people who never got a chance, up to any job, field, industry or culture. Build a better future, starting in our own community. Whoever works together the most wins. And it costs nothing to say hello with a genuine smile.&rdquo;
-          </p>
-          <p class="quote-attr">&mdash; DDACC&rsquo;s mission, in founder Lum Kourlos&rsquo;s words</p>
-        </blockquote>
-
-        <h2 class="subhead">Who DDACC serves</h2>
-        <ul class="doc-list">
-          <li><strong>Kids and teens</strong> &mdash; always with a parent or guardian &mdash; who are growing up with AI already in their pockets.</li>
-          <li><strong>Adults and families</strong> facing confusing letters, forms, bills, and benefits paperwork.</li>
-          <li><strong>Seniors,</strong> who are targeted most heavily by fraud and who gain the most from calm, unhurried teaching.</li>
-          <li><strong>Job-seekers and career-changers</strong> who need resumes, plain-language explanations, and confidence with new tools.</li>
-          <li><strong>Veterans and their families,</strong> and every neighbour who walks into a public library hoping to understand something better.</li>
-        </ul>
-
-        <h2 class="subhead">The volunteer model</h2>
-        <p>
-          DDACC&rsquo;s standing commitment is <strong>4 volunteer hours every week:</strong> 2 hours of technology service for kids and adults of any age, plus 2 hours dedicated to seniors &mdash; teaching AI and security systems and helping automate everyday life and health organisation. This proposal simply gives that commitment a library home, a published schedule, and librarian oversight for two months.
-        </p>
-
-        <h2 class="subhead">The teaching base</h2>
-        <p>
-          The curriculum adapts Lum and Bob&rsquo;s <em>AI For Everyone</em> course: a plain-language history of computing and AI; a neutral guide to choosing and using leading tools (including ChatGPT, Claude, Gemini, and Grok); the working cycle <strong>Ask &gt; Verify &gt; Publish &gt; Teach &gt; Compound</strong>; and the chapter attendees remember most &mdash; <em>Your Data, Your Control</em>. For the library, it is pure education: tools are taught neutrally, never endorsed or sold.
-        </p>
-      </div>
-
-      <footer class="page-footer">
-        <span>DDACC &mdash; Proposal for Macomb Community College Libraries</span>
-        <span>Page 4 &bull; About DDACC</span>
-      </footer>
-    </section>
-
-    <!-- ==================== PAGE 5: SECTION 1, CONTINUED — WHY NOW ==================== -->
-    <section class="page" id="page-5" data-page="5">
-      <div class="page-body">
-        <p class="kicker">Section 1, Continued</p>
-        <h1 class="page-title">Why now &mdash; and why a library</h1>
-
-        <h2 class="subhead">AI is arriving faster than public understanding</h2>
-        <p>
-          Most residents now meet AI first through a phone prompt, a chatbot, or a headline &mdash; not through a teacher. Without a trusted introduction, two harms follow: people either trust AI too much (believing confident, wrong answers, or a familiar voice that is not real) or fear it entirely and miss help that is genuinely useful. A library session fixes both: it teaches <em>use</em> and <em>verification</em> together, in the same hour.
-        </p>
-
-        <h2 class="subhead">Fraud is targeting Macomb residents &mdash; especially seniors</h2>
-        <p>
-          Scammers now use AI to clone a grandchild&rsquo;s voice, copy a bank&rsquo;s wording, and generate convincing photographs and messages. The pattern is almost always the same &mdash; urgency, secrecy, and an unusual payment &mdash; but it arrives dressed as family, as a bank, as Social Security, or as a prize. The defence is also teachable, and it is mostly habit, not technology: pause, verify through a number you already trust, and call someone before you pay anyone. That habit is the first thing this series teaches, and it is repeated in every session.
-        </p>
-
-        <h2 class="subhead">Why MCC Libraries specifically</h2>
-        <ul class="doc-list">
-          <li><strong>Enrichment, by design.</strong> Library Enrichment Programs exist to expand the educational experience and make people think, with everyone welcome and admittance free unless otherwise noted. This series is written to that brief.</li>
-          <li><strong>Access, proven.</strong> The 2024 LEAD Award recognised MCC Libraries for excellence in access and diversity. DDACC&rsquo;s seniors track, large-print materials, and no-device-needed format are built to honour that standard.</li>
-          <li><strong>Machines already in the room.</strong> Each campus library has about 30 computers, guest login, and Wi-Fi including the MGuest network. DDACC can teach on the library&rsquo;s own machines &mdash; attendees need bring nothing but a question from their own life.</li>
-          <li><strong>A bridge to everything else.</strong> Through the Suburban Library Cooperative, MeLCat, and Clinton-Macomb Public Library, MCC Libraries already connect residents to a county-wide shelf of resources. This series ends every session by using that bridge &mdash; see Section 2c.</li>
-        </ul>
-
-        <div class="callout callout-green">
-          <p>
-            <strong>What DDACC is not asking:</strong> no fees, no sales table, no mailing-list harvest, no product demonstration, and no endorsement. If the librarians judge any session, slide, or handout unsuitable, it is changed or removed before it is taught. The librarians&rsquo; review comes first &mdash; always.
-          </p>
-        </div>
-      </div>
-
-      <footer class="page-footer">
-        <span>DDACC &mdash; Proposal for Macomb Community College Libraries</span>
-        <span>Page 5 &bull; Why now</span>
-      </footer>
-    </section>
-
-    <!-- ==================== PAGE 6: SECTION 2 — WHAT THE COMMUNITY GAINS ==================== -->
-    <section class="page" id="page-6" data-page="6">
-      <div class="page-body">
-        <p class="kicker">Section 2 &mdash; The Heart of the Proposal</p>
-        <h1 class="page-title">What the community gains</h1>
-
-        <p class="lead-para">
-          In the order DDACC&rsquo;s founder set for this work: <strong>security first, then knowledge, then connection.</strong> A resident who feels safe learns faster, and a resident who is connected is never facing a problem alone.
-        </p>
-
-        <div class="section-art-wrap">
-          <img src="assets/shield-art.jpg" alt="An elder hand and a child hand holding a luminous golden shield together" class="section-art">
-        </div>
-        <p class="art-caption" style="margin-bottom: 10pt;">Art for this proposal by DDACC: protection is something generations hold together.</p>
-
-        <h2 class="subhead" style="margin-top: 6pt;">2a. A greater sense of security &mdash; especially against fraud</h2>
-        <ul class="doc-list">
-          <li>Spotting <strong>phishing texts and emails</strong>: misspelled domains, urgent threats, links that do not match the sender.</li>
-          <li>Recognising <strong>fake &ldquo;grandson / bank / Social Security&rdquo; calls</strong>, including <strong>AI voice clones</strong> &mdash; and the family code-word habit that defeats them.</li>
-          <li>Seeing through <strong>fake photos, romance scams, and marketplace scams</strong>.</li>
-          <li><strong>What to do in the first hour if scammed:</strong> stop contact, call the bank on the number on the card, change the password from a clean device, tell a trusted person, and report it (see 2c).</li>
-          <li><strong>Passwords, passkeys, and two-factor sign-in</strong> in plain steps; and the <strong>never-share list</strong> &mdash; passwords, one-time codes, bank details, Social Security and Medicare numbers &mdash; never shared with a stranger, and never typed into an AI chat.</li>
-        </ul>
-
-        <h2 class="subhead" style="margin-top: 10pt;">2b. Knowledge AI can give to help your life</h2>
-        <ul class="doc-list">
-          <li>Plain-language help with <strong>letters, forms, and benefits paperwork</strong> &mdash; understanding the words before deciding anything.</li>
-          <li><strong>Health-visit preparation:</strong> organising symptoms, medicines, and questions to take to a clinician. Guardrail, said aloud in every session: <em>AI is not medical, legal, or financial advice. It helps you prepare questions and understand words &mdash; decisions belong to you and your professional.</em></li>
-          <li><strong>Learning anything,</strong> step by step and at your own pace; <strong>job search and resumes;</strong> clearer <strong>family communication;</strong> and <strong>creative digital art and storytelling</strong> &mdash; DDACC&rsquo;s own craft, shared freely.</li>
-        </ul>
-      </div>
-
-      <footer class="page-footer">
-        <span>DDACC &mdash; Proposal for Macomb Community College Libraries</span>
-        <span>Page 6 &bull; What the community gains</span>
-      </footer>
-    </section>
-
-    <!-- ==================== PAGE 7: SECTION 2C — CONNECTION TO RESOURCES ==================== -->
-    <section class="page" id="page-7" data-page="7">
-      <div class="page-body">
-        <p class="kicker">Section 2, Continued</p>
-        <h1 class="page-title">2c. Connection to community resources</h1>
-
-        <p class="lead-para">
-          No DDACC session ends with &ldquo;good luck.&rdquo; Every session ends with a <strong>resources moment:</strong> the presenter walks the room to the real, local help that matches what was just taught, on a printed page attendees take home.
-        </p>
-
-        <table class="doc-table">
-          <thead>
-            <tr>
-              <th style="width: 32%;">Need</th>
-              <th style="width: 68%;">Connected to (examples &mdash; to be confirmed and co-curated with MCC librarians)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Books, computers, research, more classes</td>
-              <td>MCC Libraries themselves (Center and South), MeLCat borrowing, Library Enrichment Programs, Clinton-Macomb Public Library</td>
-            </tr>
-            <tr>
-              <td>Food, housing, utilities, benefits help</td>
-              <td>Macomb County Community Action; Michigan 211 (dial 2-1-1)</td>
-            </tr>
-            <tr>
-              <td>Senior support and activities</td>
-              <td>Local senior centers; MCC-area retiree and enrichment offerings [TO CONFIRM WITH MCC]</td>
-            </tr>
-            <tr>
-              <td>Veterans&rsquo; services</td>
-              <td>Macomb County veterans services and VA resources [TO CONFIRM WITH MCC]</td>
-            </tr>
-            <tr>
-              <td>Fraud and scam reporting</td>
-              <td>FTC reporting, Michigan Attorney General consumer protection, local police non-emergency line [numbers TO CONFIRM WITH MCC before printing]</td>
-            </tr>
-            <tr>
-              <td>Digital help beyond the series</td>
-              <td>Library reference and digital-services desks; the Digital Librarian&rsquo;s guides and tutorials</td>
-            </tr>
-          </tbody>
-        </table>
-
-        <div class="callout callout-gold">
-          <p>
-            <strong>An invitation, not just a list:</strong> DDACC asks the librarians &mdash; and especially the <strong>Digital Librarian</strong> &mdash; to <strong>co-curate this resources page</strong> and to co-own its digital version (a library-hosted handout / guide page, in whatever form the library prefers). You know the resource shelf best. DDACC brings the audience and the teaching; the library&rsquo;s knowledge makes the last page the most valuable page in the room. Specific organisations and phone numbers above are offered as <em>examples to be confirmed with MCC librarians</em> before anything is printed &mdash; nothing goes on a handout on DDACC&rsquo;s word alone.
-          </p>
+    <!-- ==================== TWO CORE PILLARS ==================== -->
+    <section class="section" id="pillars">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Mission Architecture</p>
+            <h2 class="section-title">Bridging Two Core Pillars</h2>
+          </div>
+          <span class="section-tag">[CONFERENCE &times; CONVENTION]</span>
         </div>
 
-        <h2 class="subhead">The visual thread through all three gains</h2>
-        <div class="cycle-pills" aria-label="Learning cycle steps">
-          <span class="cycle-pill">ASK</span>
-          <span class="cycle-pill">VERIFY</span>
-          <span class="cycle-pill">PUBLISH</span>
-          <span class="cycle-pill">TEACH</span>
-          <span class="cycle-pill">COMPOUND</span>
-        </div>
-
-        <p>
-          Attendees learn one cycle and reuse it everywhere: <strong>Ask</strong> a clear question. <strong>Verify</strong> before trusting. <strong>Publish</strong> &mdash; use the result for a real task. <strong>Teach</strong> someone else. <strong>Compound</strong> &mdash; small weekly skills become lasting confidence. By Week 8, attendees teach one thing back to the room (page 10) &mdash; the cycle, completed in public.
-        </p>
-      </div>
-
-      <footer class="page-footer">
-        <span>DDACC &mdash; Proposal for Macomb Community College Libraries</span>
-        <span>Page 7 &bull; Connection to resources</span>
-      </footer>
-    </section>
-
-    <!-- ==================== PAGE 8: SECTION 3 — THE 2-MONTH PLAN ==================== -->
-    <section class="page" id="page-8" data-page="8">
-      <div class="page-body">
-        <p class="kicker">Section 3 &mdash; The Core Deliverable</p>
-        <h1 class="page-title">The 2-month plan</h1>
-
-        <p class="lead-para">
-          <strong>Rhythm:</strong> every week, <strong>one 2-hour Community session + one 2-hour Seniors session</strong> &mdash; DDACC&rsquo;s standing 4 volunteer hours per week. <strong>16 sessions over 8 weeks.</strong> Slots: <strong>[TO BE SET WITH MCC &mdash; DDACC is flexible around the library schedule.]</strong> Either campus, or split across campuses, as the librarians prefer [TO CONFIRM WITH MCC].
-        </p>
-
-        <h2 class="subhead">Visual curriculum map &mdash; the journey of the series</h2>
-
-        <table class="doc-table">
-          <thead>
-            <tr>
-              <th style="width: 32.5%;">Phase</th>
-              <th style="width: 8.5%;">Weeks</th>
-              <th style="width: 59%;">Promise to the attendee</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="col-label">FOUNDATION &amp; TRUST</td>
-              <td>1&ndash;2</td>
-              <td>&ldquo;I understand what AI is &mdash; and I can already spot the most common scam.&rdquo;</td>
-            </tr>
-            <tr>
-              <td class="col-label">SAFETY &amp; CONTROL</td>
-              <td>3&ndash;4</td>
-              <td>&ldquo;My accounts, passwords, and data are under my control.&rdquo;</td>
-            </tr>
-            <tr>
-              <td class="col-label">AI FOR DAILY LIFE</td>
-              <td>5&ndash;6</td>
-              <td>&ldquo;AI helps me with letters, learning, work, and staying organised.&rdquo;</td>
-            </tr>
-            <tr>
-              <td class="col-label">CREATE, CONNECT &amp; TEACH BACK</td>
-              <td>7&ndash;8</td>
-              <td>&ldquo;I made something, I know where help lives, and I taught someone else.&rdquo;</td>
-            </tr>
-          </tbody>
-        </table>
-
-        <div class="two-col-cards">
-          <div class="info-card">
-            <h3>Community track (all ages)</h3>
+        <div class="pillars-grid">
+          <article class="pillar-card pillar-conference">
+            <span class="pillar-label">Pillar 01 &bull; Community &amp; Education</span>
+            <h3>The Conference (Community &amp; Education)</h3>
             <p>
-              Evening-friendly pace [slot TO BE SET WITH MCC]. Kids only with a parent/guardian. Hands-on on library computers; no device or account required to attend.
+              Free, hands-on workshops hosted at public libraries, recreation centers (like Chandler Park Fieldhouse), and community spaces&mdash;teaching youth, aspiring creators, and seniors practical AI literacy, digital illustration, and indie game development.
             </p>
-          </div>
-          <div class="info-card">
-            <h3>Seniors track (senior pace)</h3>
+          </article>
+
+          <article class="pillar-card pillar-convention">
+            <span class="pillar-label">Pillar 02 &bull; Culture &amp; Showcase</span>
+            <h3>The Convention (Culture &amp; Showcase)</h3>
             <p>
-              Slower pace, large print, repetition by design, volunteers seated beside attendees in practice. Same content family, taught the senior way &mdash; safety first, voice first.
+              Interactive art alleys, live digital painting battles, projection mapping, and underground electronic/AV music showcases that unite Detroit&rsquo;s visual art, coding, and electronic music communities.
             </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACTIVE PROPOSALS & PARTNERSHIP PACKETS ==================== -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Active Community Initiatives</p>
+            <h2 class="section-title">Proposals &amp; Partnership Packets</h2>
+          </div>
+          <span class="section-tag">[EDITABLE_HTML &bull; PRINT_READY_PDF]</span>
+        </div>
+
+        <div class="projects-grid">
+
+          <!-- Project 1: Macomb Community College Libraries Proposal -->
+          <a href="/DDACC/mcc-library-proposal/" class="project-card">
+            <div class="project-preview">
+              <img src="assets/cover-art.jpg" alt="Cover artwork for the Macomb Community College Libraries Proposal">
+              <span class="project-badge badge-gold">PROJECT 01 &bull; 16-PAGE PROPOSAL</span>
+            </div>
+            <div class="project-body">
+              <span class="project-meta">Macomb Community College Libraries</span>
+              <h3>AI, Safety &amp; Community &mdash; Free Community Learning Series</h3>
+              <p>
+                A complete 8-week, 16-session volunteer learning series for MCC Library Enrichment Programs: one 2-hour Community session + one 2-hour Seniors session each week, prioritizing fraud protection, everyday AI literacy, and co-curated local resources.
+              </p>
+              <div class="project-specs">
+                <span class="spec-chip">16 Pages</span>
+                <span class="spec-chip">8 Weeks / 16 Sessions</span>
+                <span class="spec-chip">Fraud Shield</span>
+                <span class="spec-chip">100% Free</span>
+              </div>
+              <span class="project-cta">
+                <span>Open Full 16-Page Library Proposal</span>
+                <span>&rarr;</span>
+              </span>
+            </div>
+          </a>
+
+          <!-- Project 2: Chandler Park Fieldhouse Partnership Packet -->
+          <a href="/DDACC/chandler-park-fieldhouse/" class="project-card">
+            <div class="project-preview">
+              <div class="chandler-preview-art">
+                <div class="chandler-preview-top">
+                  <span class="chandler-preview-tag">&gt;_ EAST_SIDE_DETROIT // 12300 CHANDLER PARK DR</span>
+                  <svg width="44" height="44" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <polygon points="30,4 70,4 96,30 96,70 70,96 30,96 4,70 4,30" fill="#0b1628" stroke="#60a5fa" stroke-width="4"/>
+                    <circle cx="50" cy="48" r="20" fill="none" stroke="#22d3ee" stroke-width="3.2"/>
+                    <polygon points="50,21 24,66 76,66" fill="none" stroke="#ffffff" stroke-width="3.4"/>
+                    <line x1="34" y1="68" x2="66" y2="30" stroke="#60a5fa" stroke-width="2.8" stroke-linecap="round"/>
+                    <line x1="41" y1="71" x2="72" y2="34" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+                    <text x="50" y="81.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#93c5fd">&gt;_ U+29B8</text>
+                  </svg>
+                </div>
+                <div>
+                  <p class="chandler-preview-title">East Side Digital Game Dev, Visual Arts &amp; Creative Tech Youth Lab</p>
+                  <p class="chandler-preview-sub">VENUE: CHANDLER PARK FIELDHOUSE &bull; PROGRAM FEE: $0.00</p>
+                </div>
+              </div>
+              <span class="project-badge badge-blue">PROJECT 02 &bull; 3-PAGE PACKET</span>
+            </div>
+            <div class="project-body">
+              <span class="project-meta">Chandler Park Fieldhouse &bull; East Side Detroit</span>
+              <h3>Chandler Park Fieldhouse Partnership Packet</h3>
+              <p>
+                Free, turnkey Saturday creative-tech clinics for Detroit&rsquo;s East Side youth, young adults, and families&mdash;featuring 4 modular labs covering indie video game development, digital illustration &amp; streetwear design, creative tech careers, and senior digital confidence.
+              </p>
+              <div class="project-specs">
+                <span class="spec-chip">3 Pages</span>
+                <span class="spec-chip">4 Turnkey Labs</span>
+                <span class="spec-chip">ICHAT Ready</span>
+                <span class="spec-chip">$0.00 Fee</span>
+              </div>
+              <span class="project-cta">
+                <span>Open Full 3-Page Partnership Packet</span>
+                <span>&rarr;</span>
+              </span>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FOUNDING COLLECTIVE ==================== -->
+    <section class="section" id="founders">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Metro Detroit Creators</p>
+            <h2 class="section-title">Founding Collective</h2>
+          </div>
+          <span class="section-tag">[THE_LOVE_COLLECTIVE]</span>
+        </div>
+
+        <div class="founders-grid">
+          <div class="founder-card">
+            <div class="founder-role">Visual Arts &amp; Community Lead</div>
+            <h4>Lumbros &ldquo;Lum&rdquo; Kourlos</h4>
+            <p>Metro Detroit visual artist, graphic designer, and community mentor building welcoming creative-tech spaces across Detroit and Macomb County.</p>
+          </div>
+          <div class="founder-card">
+            <div class="founder-role">Game Dev &amp; Coding Lead</div>
+            <h4>Robert Matthew Pelloni (&ldquo;Bob&rdquo;)</h4>
+            <p>Independent video game developer and systems architect (creator of <em>bob&rsquo;s game</em> &amp; <em>HyperNexus</em>) with 20+ years of software engineering craft.</p>
+          </div>
+          <div class="founder-card">
+            <div class="founder-role">Operations &amp; Youth Engagement Lead</div>
+            <h4>Haralambous &ldquo;Harry&rdquo; Kourlos</h4>
+            <p>Local operations coordinator driving session readiness, welcoming check-in, and positive community mentorship at every workshop.</p>
           </div>
         </div>
-
-        <div class="callout callout-navy">
-          <p>
-            <strong>How to read pages 9&ndash;10:</strong> each week lists both session titles, the topics taught, and the printed take-home item. Nothing is taught from a title alone &mdash; the flagship curricula are preloaded in full in Section 4, and the complete curriculum for all 16 sessions is ready to share with the librarians in advance of the series.
-          </p>
-        </div>
       </div>
-
-      <footer class="page-footer">
-        <span>DDACC &mdash; Proposal for Macomb Community College Libraries</span>
-        <span>Page 8 &bull; 2-month plan &mdash; overview</span>
-      </footer>
     </section>
-
-    <!-- ==================== PAGE 9: SECTION 3 — WEEKS 1–4 ==================== -->
-    <section class="page" id="page-9" data-page="9">
-      <div class="page-body">
-        <p class="kicker">Section 3, Continued</p>
-        <h1 class="page-title">Weeks 1&ndash;4: Foundation, trust, safety, control</h1>
-
-        <table class="doc-table">
-          <thead>
-            <tr>
-              <th style="width: 15%;">Week</th>
-              <th style="width: 42.5%;">Community session (2 hours)</th>
-              <th style="width: 42.5%;">Seniors session (2 hours)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>
-                <span class="week-num">Week 1</span>
-                Foundation
-              </td>
-              <td>
-                <span class="session-title">AI For Everyone &mdash; The Pilot Starter</span>
-                <span class="session-lines">
-                  <span>- What AI is (and is not), in plain language</span>
-                  <span>- Live demos: letters, summaries, plans</span>
-                  <span>- Hands-on: Ask &gt; Verify practice</span>
-                </span>
-                <span class="take-home">Take-home: One-Page AI Starter</span>
-              </td>
-              <td>
-                <span class="session-title">Meet AI Slowly, By Voice</span>
-                <span class="session-lines">
-                  <span>- What AI is, said slowly, twice, on purpose</span>
-                  <span>- Talking to AI out loud; typing optional</span>
-                  <span>- One guided practice with a volunteer beside you</span>
-                </span>
-                <span class="take-home">Take-home: Large-Print Getting Started Card</span>
-              </td>
-            </tr>
-            <tr>
-              <td>
-                <span class="week-num">Week 2</span>
-                Fraud Shield I
-              </td>
-              <td>
-                <span class="session-title">Fraud Shield I &mdash; Spot the Scam</span>
-                <span class="session-lines">
-                  <span>- Phishing texts/emails; urgency + secrecy pattern</span>
-                  <span>- Fake bank / Social Security calls</span>
-                  <span>- The Pause &mdash; Verify &mdash; Call habit</span>
-                </span>
-                <span class="take-home">Take-home: Pause &mdash; Verify &mdash; Call Card (p. 13)</span>
-              </td>
-              <td>
-                <span class="session-title">Fraud Shield I &mdash; Seniors Deep Version</span>
-                <span class="session-lines">
-                  <span>- &ldquo;Grandchild in trouble&rdquo; and voice-clone calls</span>
-                  <span>- Family code word: set one tonight</span>
-                  <span>- Hang up, call back on a known number</span>
-                </span>
-                <span class="take-home">Take-home: Large-Print Fraud Shield Checklist</span>
-              </td>
-            </tr>
-            <tr>
-              <td>
-                <span class="week-num">Week 3</span>
-                Fraud Shield II
-              </td>
-              <td>
-                <span class="session-title">Fraud Shield II &mdash; Scams Lab</span>
-                <span class="session-lines">
-                  <span>- Anonymised real examples, taken apart together</span>
-                  <span>- Romance and marketplace scams; fake photos</span>
-                  <span>- First hour after a scam: the step-by-step</span>
-                </span>
-                <span class="take-home">Take-home: If It Happens &mdash; First-Hour Steps</span>
-              </td>
-              <td>
-                <span class="session-title">Fraud Shield II &mdash; Scams Lab, Senior Pace</span>
-                <span class="session-lines">
-                  <span>- Same lab, slower, with printed examples</span>
-                  <span>- Prize, Medicare, and &ldquo;tech support&rdquo; scams</span>
-                  <span>- Who to call, in what order</span>
-                </span>
-                <span class="take-home">Take-home: Who To Call &mdash; Large-Print List*</span>
-              </td>
-            </tr>
-            <tr>
-              <td>
-                <span class="week-num">Week 4</span>
-                Control
-              </td>
-              <td>
-                <span class="session-title">Your Data, Your Control + Password Clinic</span>
-                <span class="session-lines">
-                  <span>- What never to share; what AI should never see</span>
-                  <span>- Strong passwords, passkeys, two-factor sign-in</span>
-                  <span>- Account check-up, done together, privately</span>
-                </span>
-                <span class="take-home">Take-home: My Accounts Safety Checklist</span>
-              </td>
-              <td>
-                <span class="session-title">Passwords &amp; Account Safety Clinic</span>
-                <span class="session-lines">
-                  <span>- Same clinic at senior pace, one account at a time</span>
-                  <span>- Writing passwords down safely at home</span>
-                  <span>- Two-factor sign-in, set up with help</span>
-                </span>
-                <span class="take-home">Take-home: Large-Print Password Habits Card</span>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-
-        <p class="muted-note" style="margin-bottom: 9pt;">
-          * All &ldquo;who to call&rdquo; lists are printed only with numbers confirmed by MCC librarians &mdash; see Section 2c.
-        </p>
-
-        <p>
-          <strong>Midpoint:</strong> after Week 4, DDACC sends the librarians a short written report (headcount, exit cards, confidence shift, questions log) and holds a go / adjust conversation before Month 2 begins &mdash; see page 14.
-        </p>
-      </div>
-
-      <footer class="page-footer">
-        <span>DDACC &mdash; Proposal for Macomb Community College Libraries</span>
-        <span>Page 9 &bull; Weeks 1&ndash;4</span>
-      </footer>
-    </section>
-
-    <!-- ==================== PAGE 10: SECTION 3 — WEEKS 5–8 ==================== -->
-    <section class="page" id="page-10" data-page="10">
-      <div class="page-body">
-        <p class="kicker">Section 3, Continued</p>
-        <h1 class="page-title">Weeks 5&ndash;8: Daily life, creation, connection, teach-back</h1>
-
-        <table class="doc-table">
-          <thead>
-            <tr>
-              <th style="width: 15%;">Week</th>
-              <th style="width: 42.5%;">Community session (2 hours)</th>
-              <th style="width: 42.5%;">Seniors session (2 hours)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>
-                <span class="week-num">Week 5</span>
-                Daily Life I
-              </td>
-              <td>
-                <span class="session-title">AI for Life Admin: Letters, Forms &amp; Learning</span>
-                <span class="session-lines">
-                  <span>- Confusing letters explained in plain words</span>
-                  <span>- Forms and benefits paperwork, step by step</span>
-                  <span>- Learn anything: AI as a patient tutor</span>
-                </span>
-                <span class="take-home">Take-home: Letter &amp; Form Helper Worksheet</span>
-              </td>
-              <td>
-                <span class="session-title">Life, Organised: Reminders, Lists &amp; Letters</span>
-                <span class="session-lines">
-                  <span>- Appointment and medication reminders (organisation only &mdash; not medical advice)</span>
-                  <span>- Shopping and to-do lists by voice</span>
-                  <span>- Letters written and explained</span>
-                </span>
-                <span class="take-home">Take-home: Large-Print Daily Rhythm Card</span>
-              </td>
-            </tr>
-            <tr>
-              <td>
-                <span class="week-num">Week 6</span>
-                Daily Life II
-              </td>
-              <td>
-                <span class="session-title">AI for Work: Jobs, Resumes &amp; Skills</span>
-                <span class="session-lines">
-                  <span>- Job search, resumes, interview practice</span>
-                  <span>- Health-visit prep: questions to take with you</span>
-                  <span>- Choosing tools for a task (neutral tour)</span>
-                </span>
-                <span class="take-home">Take-home: Job &amp; Learning Starter Sheet</span>
-              </td>
-              <td>
-                <span class="session-title">Life &amp; Health Automation + Staying Connected</span>
-                <span class="session-lines">
-                  <span>- Calendars, reminders, weekly rhythms</span>
-                  <span>- Messages, photos, and stories for family</span>
-                  <span>- Preparing questions for a doctor or pharmacist</span>
-                </span>
-                <span class="take-home">Take-home: Staying Connected Checklist</span>
-              </td>
-            </tr>
-            <tr>
-              <td>
-                <span class="week-num">Week 7</span>
-                Create &amp; Connect
-              </td>
-              <td>
-                <span class="session-title">Create: Digital Art &amp; Storytelling</span>
-                <span class="session-lines">
-                  <span>- DDACC&rsquo;s artist heart: images, stories, family history</span>
-                  <span>- What AI-made media is &mdash; and how fakes are spotted (links back to Fraud Shield)</span>
-                </span>
-                <span class="take-home">Take-home: My Creation + How To Spot a Fake</span>
-              </td>
-              <td>
-                <span class="session-title">Community Resources Session &mdash; Co-Led With Librarians</span>
-                <span class="session-lines">
-                  <span>- Librarians present the resource shelf (2c)</span>
-                  <span>- Guided tour: MeLCat, library computers, enrichment</span>
-                  <span>- Every attendee leaves with one real next step</span>
-                </span>
-                <span class="take-home">Take-home: Community Resources Page (co-curated)</span>
-              </td>
-            </tr>
-            <tr>
-              <td>
-                <span class="week-num">Week 8</span>
-                Teach Back
-              </td>
-              <td colspan="2">
-                <span class="session-title">Teach-Back, Showcase &amp; Graduation &mdash; Both Tracks Together</span>
-                <span class="session-lines">
-                  <span>- Each attendee who wishes teaches the room one thing they learned (the Teach step of the cycle)</span>
-                  <span>- Showcase of creations from Week 7; certificates of completion [format TO CONFIRM WITH MCC]</span>
-                  <span>- Final exit cards, series feedback, and a plain conversation about what the community wants next</span>
-                </span>
-                <span class="take-home">Take-home: Completion Certificate + Full Resources Page</span>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-
-        <div class="callout callout-green">
-          <p>
-            <strong>Flexibility, stated plainly:</strong> if the librarians prefer a different order, a single-campus start, a smaller pilot (for example, Weeks 1&ndash;2 only, then review), or a different audience mix, DDACC will follow that judgement. The 8-week shape is an offer, not a condition.
-          </p>
-        </div>
-      </div>
-
-      <footer class="page-footer">
-        <span>DDACC &mdash; Proposal for Macomb Community College Libraries</span>
-        <span>Page 10 &bull; Weeks 5&ndash;8</span>
-      </footer>
-    </section>
-
-    <!-- ==================== PAGE 11: SECTION 4 (I) — AI FOR EVERYONE ==================== -->
-    <section class="page" id="page-11" data-page="11">
-      <div class="page-body">
-        <p class="kicker">Section 4 &mdash; Preloaded Curriculum Preview (I)</p>
-        <h1 class="page-title">Flagship session: AI For Everyone &mdash; full 2-hour outline</h1>
-
-        <p class="lead-para">
-          <strong>Week 1, Community track.</strong> Audience: all ages; children with a parent/guardian. Attendees leave able to explain what AI is, ask a clear question and verify the answer, use AI for one everyday task, name the main tools, and state the never-share list.
-        </p>
-
-        <table class="doc-table">
-          <thead>
-            <tr>
-              <th style="width: 17%;">Time</th>
-              <th style="width: 23%;">Block</th>
-              <th style="width: 60%;">What actually happens</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>0:00&ndash;0:10</td>
-              <td>Welcome</td>
-              <td>Who DDACC is and why this is free. House rules: no question is too basic; nobody shares a password or private detail out loud; kids stay with their parent.</td>
-            </tr>
-            <tr>
-              <td>0:10&ndash;0:25</td>
-              <td>What AI actually is</td>
-              <td>Plain language, no jargon: a pattern tool trained on text and images that predicts a helpful answer. Short human history &mdash; calculators to computers to phones to today&rsquo;s AI &mdash; a next step, not magic.</td>
-            </tr>
-            <tr>
-              <td>0:25&ndash;0:50</td>
-              <td>Live demos</td>
-              <td>Real pain points, live: rewrite a confusing letter in plain English, summarise a long document, plan meals on a budget, draft a polite email, explain a form. Point throughout: anyone who can search the web can do this.</td>
-            </tr>
-            <tr>
-              <td>0:50&ndash;1:15</td>
-              <td>Hands-on: Ask &gt; Verify</td>
-              <td>Everyone practises on a library computer. The Ask formula: who you are + what you need + what good looks like. Then Verify: check a fact, ask for sources, compare. Volunteers help one person at a time.</td>
-            </tr>
-            <tr>
-              <td>1:15&ndash;1:30</td>
-              <td>Choosing a tool</td>
-              <td>Neutral tour &mdash; ChatGPT (OpenAI), Claude (Anthropic), Gemini, Grok &mdash; what each is good at, free vs. paid in general terms, and why to start with one free tool, not five.</td>
-            </tr>
-            <tr>
-              <td>1:30&ndash;1:50</td>
-              <td>Your Data, Your Control</td>
-              <td>AI can sound confident and be wrong. Fake voices, photos, messages; phishing; strong passwords and two-factor sign-in; the never-share list.</td>
-            </tr>
-            <tr>
-              <td>1:50&ndash;2:00</td>
-              <td>Close</td>
-              <td>Questions, the one-page take-home starter, the 3-question exit card, and the resources moment (Section 2c).</td>
-            </tr>
-          </tbody>
-        </table>
-
-        <p>
-          <strong>Needs:</strong> projector/screen, Wi-Fi, library computers (guest login). Attendees bring nothing.
-        </p>
-      </div>
-
-      <footer class="page-footer">
-        <span>DDACC &mdash; Proposal for Macomb Community College Libraries</span>
-        <span>Page 11 &bull; Curriculum &mdash; AI For Everyone</span>
-      </footer>
-    </section>
-
-    <!-- ==================== PAGE 12: SECTION 4 (II) — FRAUD SHIELD ==================== -->
-    <section class="page" id="page-12" data-page="12">
-      <div class="page-body">
-        <p class="kicker">Section 4 &mdash; Preloaded Curriculum Preview (II)</p>
-        <h1 class="page-title">Fraud Shield &mdash; the actual checklist attendees learn</h1>
-
-        <p class="lead-para">
-          <strong>Weeks 2&ndash;3, both tracks.</strong> This is not a title &mdash; this is the content. Attendees practise each item on anonymised examples until the pattern is familiar.
-        </p>
-
-        <h2 class="subhead">The five red flags &mdash; if you see two, stop</h2>
-        <ol class="plain-ol">
-          <li>1. <strong>Urgency.</strong> &ldquo;Act now, today, in the next hour&rdquo; &mdash; real banks and agencies do not rush you like this.</li>
-          <li>2. <strong>Secrecy.</strong> &ldquo;Do not tell anyone&rdquo; &mdash; secrecy is the scammer&rsquo;s shield. Telling someone is the defence.</li>
-          <li>3. <strong>Unusual payment.</strong> Gift cards, wire transfers, cash apps to a stranger, or cryptocurrency &mdash; a near-certain scam sign.</li>
-          <li>4. <strong>Unexpected contact.</strong> A text, email, or call you did not ask for, about money, accounts, prizes, or a family emergency.</li>
-          <li>5. <strong>A voice or photo that feels &ldquo;off.&rdquo;</strong> AI can clone both. Familiar is no longer proof.</li>
-        </ol>
-
-        <h2 class="subhead">The habits that defeat them</h2>
-        <ul class="doc-list">
-          <li><strong>Pause &mdash; Verify &mdash; Call</strong> (the card on page 13): pause before paying or sharing; verify through a channel you already trust; call the person or organisation on a number you already have &mdash; never the number in the suspicious message.</li>
-          <li><strong>Family code word:</strong> every family picks a word tonight. A caller who cannot say it is not family &mdash; hang up and call the real number.</li>
-          <li><strong>Never-share list:</strong> passwords, one-time codes, bank details, Social Security and Medicare numbers &mdash; with strangers, and inside AI chats.</li>
-          <li><strong>First hour if scammed:</strong> stop contact; call the bank on the card number; change the password from a clean device; tell a trusted person; report it (FTC, Michigan Attorney General, local police non-emergency &mdash; numbers confirmed with MCC before printing).</li>
-        </ul>
-
-        <div class="callout callout-gold">
-          <p>
-            <strong>Teaching note for librarians:</strong> no attendee is ever asked to show a real message, account, or password. All practice uses invented or anonymised examples. Anyone who discloses a live scam concern is helped privately, after the session, toward the reporting resources &mdash; never discussed in front of the room.
-          </p>
-        </div>
-      </div>
-
-      <footer class="page-footer">
-        <span>DDACC &mdash; Proposal for Macomb Community College Libraries</span>
-        <span>Page 12 &bull; Curriculum &mdash; Fraud Shield</span>
-      </footer>
-    </section>
-
-    <!-- ==================== PAGE 13: SECTION 4 (III & IV) — SENIORS + HANDOUT ==================== -->
-    <section class="page" id="page-13" data-page="13">
-      <div class="page-body">
-        <p class="kicker">Section 4 &mdash; Preloaded Curriculum Preview (III) &amp; (IV)</p>
-        <h1 class="page-title">Seniors For AI &mdash; preview, and a sample handout</h1>
-
-        <h2 class="subhead" style="margin-top: 9pt;">Seniors session outline (Week 1 seniors track shown; all seniors sessions follow this pace)</h2>
-
-        <table class="doc-table">
-          <thead>
-            <tr>
-              <th style="width: 18%;">Time</th>
-              <th style="width: 82%;">Block</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>0:00&ndash;0:15</td>
-              <td><strong>Welcome, slowly.</strong> Large-print handout in hand from the start. Permission to interrupt at any time. What AI is, in one plain paragraph &mdash; repeated twice, on purpose.</td>
-            </tr>
-            <tr>
-              <td>0:15&ndash;0:35</td>
-              <td><strong>Talking to AI, including by voice.</strong> Live voice demo, then one voice question each, with a volunteer beside anyone who wants one.</td>
-            </tr>
-            <tr>
-              <td>0:35&ndash;1:05</td>
-              <td><strong>Safety first</strong> &mdash; the longest block, on purpose (Fraud Shield, senior pace).</td>
-            </tr>
-            <tr>
-              <td>1:05&ndash;1:35</td>
-              <td><strong>Life, organised.</strong> Reminders, lists, letters, forms explained. Health-visit prep with the not-medical-advice guardrail.</td>
-            </tr>
-            <tr>
-              <td>1:35&ndash;2:00</td>
-              <td><strong>Staying connected + close.</strong> Family messages and photos; one guided practice; checklist, exit card, resources moment.</td>
-            </tr>
-          </tbody>
-        </table>
-
-        <h2 class="subhead">Sample: Seniors large-print take-home checklist (extract, set in large type in the real handout)</h2>
-
-        <div class="checklist-card">
-          <p class="checklist-heading">MY SENIORS FOR AI CHECKLIST</p>
-          <ol class="large-print-list">
-            <li>1. I can ask AI a question out loud.</li>
-            <li>2. I never share: passwords, codes, bank details, Medicare number.</li>
-            <li>3. &ldquo;Grandchild in trouble&rdquo; call? I hang up. I call the family number I already have.</li>
-            <li>4. Our family code word is written at home, not on my phone.</li>
-            <li>5. AI is not medical advice. It helps me prepare questions for my doctor.</li>
-          </ol>
-        </div>
-
-        <h2 class="subhead">Sample handout mock: the fraud card every attendee takes home</h2>
-
-        <div class="fraud-card">
-          <p class="fraud-card-title">PAUSE &mdash; VERIFY &mdash; CALL</p>
-          <p class="fraud-card-line"><strong>PAUSE.</strong> Urgency is the trick. Nothing real is lost in ten minutes.</p>
-          <p class="fraud-card-line"><strong>VERIFY.</strong> Check through a channel you already trust &mdash; not the link or number in the message.</p>
-          <p class="fraud-card-line"><strong>CALL.</strong> Call the person or bank on a number you already have. Tell someone before you pay anyone.</p>
-          <p class="fraud-card-footer">
-            DDACC &mdash; Detroit Digital Artist Conference Convention &bull; Free community education &bull; Reporting numbers on reverse<br>
-            [confirmed with MCC librarians before printing]
-          </p>
-        </div>
-
-        <p class="muted-note">
-          Full curriculum for all 16 sessions is complete in draft and will be shared in full with the librarians for review and approval before the series is listed. Nothing is taught that the librarians have not seen.
-        </p>
-      </div>
-
-      <footer class="page-footer">
-        <span>DDACC &mdash; Proposal for Macomb Community College Libraries</span>
-        <span>Page 13 &bull; Curriculum &mdash; Seniors + handout</span>
-      </footer>
-    </section>
-
-    <!-- ==================== PAGE 14: SECTIONS 5 & 6 — LOGISTICS & MEASUREMENT ==================== -->
-    <section class="page" id="page-14" data-page="14">
-      <div class="page-body">
-        <p class="kicker">Sections 5 &amp; 6</p>
-        <h1 class="page-title">Logistics &mdash; what DDACC gives, and what it asks</h1>
-
-        <div class="two-col-cards" style="margin-top: 8pt;">
-          <div class="info-card">
-            <h3>DDACC gives</h3>
-            <ul class="doc-list">
-              <li>Both presenters, for all 16 sessions</li>
-              <li>Complete curriculum, shared in advance for librarian approval</li>
-              <li>All printed handouts and exit cards (large print for seniors)</li>
-              <li>Promotion copy for the Enrichment Programs listing, in the library&rsquo;s format</li>
-              <li>A short written feedback report after Week 4 and Week 8</li>
-              <li>Setup 30 minutes early; room left as found</li>
-            </ul>
-          </div>
-
-          <div class="info-card">
-            <h3>DDACC asks</h3>
-            <ul class="doc-list">
-              <li>A room with projector / large screen [TO CONFIRM WITH MCC]</li>
-              <li>Use of library computers and Wi-Fi (guest login / MGuest) during sessions</li>
-              <li>A librarian liaison &mdash; especially the Digital Librarian, for the co-curated resources page and digital handouts</li>
-              <li>Listing in the Library Enrichment Programs calendar</li>
-              <li>Guidance on attendee cap [TO CONFIRM WITH MCC]</li>
-            </ul>
-          </div>
-        </div>
-
-        <h2 class="subhead">Accessibility, built in &mdash; not added on</h2>
-        <ul class="doc-list">
-          <li>Large print and high contrast on every slide and handout; key points always spoken aloud.</li>
-          <li>A genuine slow-pace seniors track, with repetition and seated volunteer help.</li>
-          <li>Microphone if available [TO CONFIRM WITH MCC]; tables; space for mobility aids.</li>
-        </ul>
-
-        <h1 class="page-title second-title">How success will be measured &mdash; and reported back</h1>
-
-        <table class="doc-table">
-          <thead>
-            <tr>
-              <th style="width: 30%;">Measure</th>
-              <th style="width: 70%;">How</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Headcount</td>
-              <td>Counted each session, by track, and reported as counted.</td>
-            </tr>
-            <tr>
-              <td>3-question exit card</td>
-              <td>Every attendee, every session: (1) One thing learned that you will actually use? (2) Would you come again &mdash; and on what topic? (3) What should we teach next, or better?</td>
-            </tr>
-            <tr>
-              <td>Fraud confidence</td>
-              <td>One pre/post question, Week 1 and Week 8: &ldquo;I can spot a scam text&rdquo; &mdash; agree / unsure / disagree. The shift is reported exactly as recorded.</td>
-            </tr>
-            <tr>
-              <td>Questions log</td>
-              <td>Every audience question logged in the asker&rsquo;s words &mdash; the evidence for what the community wants next.</td>
-            </tr>
-            <tr>
-              <td>Reports to MCC</td>
-              <td>Short written report after Week 4 and after Week 8, plus a go / no-go conversation with the librarians before any continuation is discussed.</td>
-            </tr>
-            <tr>
-              <td>Photos</td>
-              <td>None without the College&rsquo;s permission. Default: no photos.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <footer class="page-footer">
-        <span>DDACC &mdash; Proposal for Macomb Community College Libraries</span>
-        <span>Page 14 &bull; Logistics &amp; measurement</span>
-      </footer>
-    </section>
-
-    <!-- ==================== PAGE 15: SECTION 7 — GUARDRAILS ==================== -->
-    <section class="page" id="page-15" data-page="15">
-      <div class="page-body">
-        <p class="kicker">Section 7</p>
-        <h1 class="page-title">Guardrails &mdash; the promises this proposal is built on</h1>
-
-        <ul class="doc-list" style="margin-top: 8pt;">
-          <li><strong>No selling, no promotion.</strong> No company, product, or service is promoted or sold &mdash; in slides, handouts, or conversation. AI tools are named neutrally, as education. There are no prices, sign-up sheets, or offers anywhere in this series.</li>
-          <li><strong>DDACC stays separate.</strong> DDACC is a separate nonprofit in formation, kept separate from United Beats LLC. Library materials carry DDACC&rsquo;s name only.</li>
-          <li><strong>No medical, legal, or financial advice.</strong> AI in these sessions organises and explains, and helps attendees prepare questions. It does not diagnose, prescribe, or advise on money or law. That line is said aloud in every relevant session and printed on the handouts.</li>
-          <li><strong>Privacy, without exception.</strong> Presenters never ask an attendee for a password, code, bank detail, or medical record &mdash; in the room, on a form, or afterwards. Practice uses invented examples only. Exit cards ask for no name.</li>
-          <li><strong>Children only with a parent or guardian,</strong> who stays with them for the whole session. No photographs of children without that adult&rsquo;s clear permission &mdash; and no attendee photographs at all without the College&rsquo;s permission.</li>
-          <li><strong>Librarians approve first.</strong> All content &mdash; slides, handouts, examples, and the resources page &mdash; is shared with MCC librarians in advance and taught only as approved. If the College&rsquo;s policies require anything further (forms, agreements, background steps), DDACC will complete it [TO CONFIRM WITH MCC].</li>
-          <li><strong>Accuracy is taught, not assumed.</strong> AI answers can be wrong. Every session teaches Verify as a habit, and presenters correct any demonstration error aloud, on the spot.</li>
-          <li><strong>Honest status.</strong> DDACC is described throughout as a nonprofit in formation. No filing, date, room, capacity, or endorsement is claimed beyond what is verified in this package; open items are marked [TO CONFIRM].</li>
-        </ul>
-
-        <div class="callout callout-navy">
-          <p>
-            <strong>On the companion CMPL pilot:</strong> DDACC&rsquo;s separate Clinton-Macomb Public Library package follows these same guardrails. Nothing in either package obliges the other institution, and each library&rsquo;s own rules govern its own rooms.
-          </p>
-        </div>
-
-        <h2 class="subhead">Sources for College facts in this proposal</h2>
-        <p class="muted-note" style="margin-top: 2pt;">
-          Macomb Community College mission statement; Library Enrichment Programs description (open to everyone, free unless otherwise noted); 2024 Library Excellence in Access and Diversity (LEAD) Award; Center Campus Library (C Building, 44575 Garfield Road, Clinton Township, MI 48038, 586-286-2104) and South Campus Library (J Building, 14500 E. 12 Mile Road, Warren, MI 48088, 586-445-7401); approximately 30 computers per campus library, guest login and MGuest Wi-Fi; Suburban Library Cooperative / MeLCat connections &mdash; as provided and verified for this proposal, December 2026. DDACC facts are from DDACC&rsquo;s founders&rsquo; own records (November&ndash;December 2026). Resource organisations on page 7 are examples to be confirmed with MCC librarians before printing.
-        </p>
-      </div>
-
-      <footer class="page-footer">
-        <span>DDACC &mdash; Proposal for Macomb Community College Libraries</span>
-        <span>Page 15 &bull; Guardrails</span>
-      </footer>
-    </section>
-
-    <!-- ==================== PAGE 16: CLOSING ==================== -->
-    <section class="page" id="page-16" data-page="16">
-      <div class="page-body">
-        <p class="kicker">Closing</p>
-        <h1 class="page-title">It costs nothing to say hello</h1>
-
-        <blockquote class="quote-block" style="margin-top: 10pt; margin-bottom: 12pt;">
-          <p class="quote-text solo">&ldquo;Whoever works together the most wins.&rdquo;</p>
-        </blockquote>
-
-        <p>
-          That is how DDACC was founded, and it is how we hope this series runs: artists who teach, librarians who guide, and neighbours who leave a little safer, a little more knowledgeable, and a little more connected than they arrived.
-        </p>
-
-        <p>
-          Macomb Community College&rsquo;s mission speaks of transforming lives and communities through the power of education, enrichment, and economic development. We cannot think of a better sentence to work under &mdash; or a better room to work in than one of your libraries.
-        </p>
-
-        <h2 class="subhead">The next step &mdash; one short meeting</h2>
-        <div class="callout callout-green">
-          <p>
-            <strong>A 30-minute meeting with the Librarian and the Digital Librarian</strong> &mdash; at either campus, at a time that suits you. DDACC will work around your schedule. In that meeting we will listen first: your calendar, your rooms, your audience, your standards &mdash; then shape the pilot to fit. If the answer is &ldquo;not now,&rdquo; we will thank you for your time and leave the curriculum with you, freely, for any use the library wishes to make of it.
-          </p>
-        </div>
-
-        <h2 class="subhead">Contact</h2>
-        <p style="margin-bottom: 4pt;"><strong>DDACC &mdash; Detroit Digital Artist Conference Convention</strong></p>
-        <p style="margin-bottom: 4pt;">Lum Kourlos, Founder and Presenter &mdash; 586-744-3333 &mdash; lumkourlos@gmail.com</p>
-        <p style="margin-bottom: 4pt;">Robert &ldquo;Bob&rdquo; Pelloni, Co-Founder and Co-Presenter [TO CONFIRM BY LUM]</p>
-        <p>
-          Proposed venues: MCC Center Campus Library, C Building, 44575 Garfield Road, Clinton Township, MI 48038 (586-286-2104) &bull; MCC South Campus Library, J Building, 14500 E. 12 Mile Road, Warren, MI 48088 (586-445-7401)
-        </p>
-
-        <div class="closing-signatures">
-          <div class="closing-sig-row">
-            Lum Kourlos, Founder, DDACC &nbsp;&nbsp;&nbsp; Date: ______________
-          </div>
-          <div class="closing-sig-row">
-            Robert &ldquo;Bob&rdquo; Pelloni, Co-Founder, DDACC [TO CONFIRM BY LUM] &nbsp;&nbsp;&nbsp; Date: ______________
-          </div>
-        </div>
-
-        <p class="muted-note">
-          Prepared December 2026. This proposal is prep only &mdash; it has not been sent to Macomb Community College. Held for Lum Kourlos&rsquo;s approval of the exact text before any submission. Companion document: DDACC CMPL Main Library Launch Package (public-library pilot), prepared separately.
-        </p>
-      </div>
-
-      <footer class="page-footer">
-        <span>DDACC &mdash; Proposal for Macomb Community College Libraries</span>
-        <span>Page 16 &bull; Closing</span>
-      </footer>
-    </section>
-
   </main>
 
-  <script src="editor.js"></script>
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="footer-terminal">&gt;_ drwxr-xr-x &nbsp;love_collective &nbsp;detroit_mi &nbsp;[EST. 2026]</div>
+    <p class="footer-sub">
+      Detroit Digital Artist Convention &amp; Conference (DDACC) &bull;
+      <a href="/">lumbros.me</a> &bull;
+      <a href="/DDACC/mcc-library-proposal/">MCC Library Proposal</a> &bull;
+      <a href="/DDACC/chandler-park-fieldhouse/">Chandler Park Fieldhouse Packet</a>
+    </p>
+  </footer>
+
+  <!-- Interactive 3D Logo Tilt + Dropdown Script -->
+  <script>
+    (function () {
+      const card = document.getElementById('ddaccInteractiveLogo');
+      if (card) {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width;
+          const y = (e.clientY - rect.top) / rect.height;
+          const rotY = (x - 0.5) * 11;
+          const rotX = (0.5 - y) * 9;
+          card.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale(1.015)`;
+          card.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+          card.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+        });
+      }
+
+      const dropdown = document.getElementById('proposalsDropdown');
+      const btn = document.getElementById('proposalsMenuBtn');
+      if (dropdown && btn) {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isOpen = dropdown.classList.toggle('open');
+          btn.setAttribute('aria-expanded', String(isOpen));
+        });
+        document.addEventListener('click', () => {
+          dropdown.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

@@ -1,0 +1,724 @@
+/* ==========================================================================
+   DDACC — Chandler Park Fieldhouse Partnership Packet (3-Page PDF Replica)
+   Faithful HTML/CSS recreation of the 3-page US Letter partnership packet.
+   ========================================================================== */
+
+:root {
+  --navy-dark: #0c192c;
+  --ink: #0f172a;
+  --body-ink: #1e293b;
+  --muted: #475569;
+  --footer-gray: #64748b;
+  --blue: #2563eb;
+  --blue-deep: #1d4ed8;
+  --blue-light: #60a5fa;
+  --blue-pale: #f1f5f9;
+  --border-light: #cbd5e1;
+  --border-subtle: #e2e8f0;
+  --stripe: #f8fafc;
+
+  --font-sans: 'Inter', 'Liberation Sans', Arial, Helvetica, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Roboto Mono', Consolas, 'Courier New', monospace;
+
+  --page-w: 8.5in;
+  --page-h: 11in;
+  --pad-top: 42pt;
+  --pad-x: 48pt;
+  --pad-bottom: 30pt;
+
+  --desk-bg: #e5e9ef;
+  --toolbar-h: 54px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--desk-bg);
+  color: var(--body-ink);
+  font-family: var(--font-sans);
+  font-size: 9.8pt;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   TOP NAVIGATION & EDITING TOOLBAR (Hidden when printing to PDF)
+   ========================================================================== */
+.doc-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  min-height: var(--toolbar-h);
+  background: rgba(12, 25, 44, 0.96);
+  backdrop-filter: blur(10px);
+  color: #ffffff;
+  border-bottom: 2px solid var(--blue);
+  box-shadow: 0 3px 14px rgba(12, 25, 44, 0.25);
+  padding: 8px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+}
+
+.toolbar-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.toolbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 5px;
+  transition: background 0.15s ease;
+}
+
+.toolbar-brand:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.toolbar-brand .brand-tag {
+  color: var(--blue-light);
+  font-size: 11px;
+  font-family: var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid rgba(96, 165, 250, 0.45);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.toolbar-sep {
+  width: 1px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.tb-select {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 5px;
+  padding: 5px 10px;
+  font-size: 12.5px;
+  font-family: var(--font-sans);
+  cursor: pointer;
+}
+
+.tb-select option {
+  background: var(--navy-dark);
+  color: #ffffff;
+}
+
+.tb-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 5px;
+  padding: 5px 11px;
+  font-size: 12.5px;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+
+.tb-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.tb-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.tb-btn.active,
+.tb-btn.primary {
+  background: var(--blue);
+  color: #ffffff;
+  border-color: var(--blue-light);
+}
+
+.tb-btn.primary:hover {
+  background: var(--blue-deep);
+}
+
+.tb-btn.edit-active {
+  background: #15803d;
+  color: #ffffff;
+  border-color: #4ade80;
+}
+
+.tb-page-indicator {
+  font-size: 12px;
+  color: #cbd5e1;
+  min-width: 66px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.edit-banner {
+  display: none;
+  background: #eff6ff;
+  color: var(--ink);
+  border-bottom: 1px solid #93c5fd;
+  padding: 8px 18px;
+  text-align: center;
+  font-size: 13px;
+}
+
+body.editing .edit-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+body.editing .page {
+  outline: 2px dashed rgba(37, 99, 235, 0.5);
+  outline-offset: 4px;
+}
+
+/* ==========================================================================
+   US LETTER DOCUMENT PAGES
+   ========================================================================== */
+.document-stage {
+  padding: 28px 16px 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+body.single-page-mode .page {
+  display: none;
+}
+
+body.single-page-mode .page.is-current {
+  display: flex;
+}
+
+.page {
+  width: var(--page-w);
+  height: var(--page-h);
+  min-height: var(--page-h);
+  background: #ffffff;
+  box-shadow: 0 4px 20px rgba(12, 25, 44, 0.14), 0 1px 3px rgba(12, 25, 44, 0.08);
+  padding: var(--pad-top) var(--pad-x) var(--pad-bottom) var(--pad-x);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  scroll-margin-top: calc(var(--toolbar-h) + 18px);
+}
+
+.page-body {
+  flex: 1 1 auto;
+}
+
+/* ==========================================================================
+   PAGE 1 HEADER & HERO BANNER
+   ========================================================================== */
+.cp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14pt;
+}
+
+.cp-brand {
+  display: flex;
+  align-items: flex-start;
+  gap: 11pt;
+  flex: 1;
+}
+
+.cp-emblem {
+  width: 48pt;
+  height: 48pt;
+  flex: 0 0 48pt;
+  margin-top: 2pt;
+}
+
+.cp-brand-text h1.brand-wordmark {
+  margin: 0 0 2pt 0;
+  font-size: 20pt;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+  line-height: 1.05;
+}
+
+.cp-brand-text .brand-sub {
+  margin: 0 0 4pt 0;
+  font-size: 8.6pt;
+  font-weight: 700;
+  color: var(--blue);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+}
+
+.cp-brand-text .brand-tag {
+  margin: 0;
+  font-size: 8.8pt;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.cp-venue-box {
+  flex: 0 0 198pt;
+  background: var(--blue-pale);
+  border: 0.85pt solid var(--border-light);
+  padding: 9pt 11pt;
+  font-family: var(--font-mono);
+  font-size: 8pt;
+  line-height: 1.5;
+  text-align: right;
+  color: var(--body-ink);
+}
+
+.cp-venue-box .venue-row {
+  margin-bottom: 2pt;
+}
+
+.cp-venue-box .venue-row:last-child {
+  margin-bottom: 0;
+}
+
+.cp-venue-box strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.cp-header-rule {
+  height: 2pt;
+  background: var(--ink);
+  border: none;
+  margin: 12pt 0 14pt 0;
+}
+
+.cp-hero {
+  background: var(--navy-dark);
+  border-left: 4pt solid var(--blue);
+  padding: 14pt 18pt 15pt 17pt;
+  margin-bottom: 16pt;
+}
+
+.cp-hero-kicker {
+  font-family: var(--font-mono);
+  font-size: 7.8pt;
+  font-weight: 500;
+  color: var(--blue-light);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  margin: 0 0 5pt 0;
+}
+
+.cp-hero-title {
+  font-size: 15.5pt;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.28;
+  margin: 0 0 7pt 0;
+}
+
+.cp-hero-desc {
+  font-size: 9.4pt;
+  color: #cbd5e1;
+  line-height: 1.48;
+  margin: 0;
+}
+
+/* ==========================================================================
+   SECTION HEADINGS & BODY COPY
+   ========================================================================== */
+.cp-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1pt solid var(--border-light);
+  padding-bottom: 4pt;
+  margin: 16pt 0 10pt 0;
+}
+
+.cp-section-head.first-on-page {
+  margin-top: 0;
+}
+
+.cp-section-head h2 {
+  margin: 0;
+  font-size: 11.2pt;
+  font-weight: 800;
+  color: var(--ink);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.cp-section-head .sec-tag {
+  font-family: var(--font-mono);
+  font-size: 8.2pt;
+  font-weight: 700;
+  color: var(--blue);
+  letter-spacing: 0.03em;
+}
+
+p {
+  margin: 0 0 9.5pt 0;
+  font-size: 9.8pt;
+  line-height: 1.54;
+  color: var(--body-ink);
+}
+
+.instructor-entry {
+  margin-bottom: 11pt;
+}
+
+.instructor-entry:last-child {
+  margin-bottom: 0;
+}
+
+.instructor-name {
+  font-size: 9.8pt;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 3.5pt 0;
+}
+
+.instructor-bio {
+  margin: 0;
+  font-size: 9.5pt;
+  line-height: 1.52;
+  color: var(--body-ink);
+}
+
+/* ==========================================================================
+   TERMINAL PROMPT BULLETS (>_)
+   ========================================================================== */
+.prompt-list {
+  list-style: none;
+  margin: 6pt 0 14pt 0;
+  padding: 0;
+}
+
+.prompt-list li {
+  display: grid;
+  grid-template-columns: 18pt 1fr;
+  align-items: start;
+  margin-bottom: 8.5pt;
+  font-size: 9.6pt;
+  line-height: 1.5;
+  color: var(--body-ink);
+}
+
+.prompt-list li:last-child {
+  margin-bottom: 0;
+}
+
+.prompt-sym {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--blue);
+  font-size: 9.5pt;
+  line-height: 1.45;
+  user-select: none;
+}
+
+.prompt-list strong {
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   TABLES (CURRICULUM, CONTACT, WORKSHEET)
+   ========================================================================== */
+table.cp-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 9pt 0 12pt 0;
+  font-size: 9pt;
+  line-height: 1.46;
+  color: var(--body-ink);
+}
+
+table.cp-table thead th {
+  background: var(--navy-dark);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 8.5pt;
+  font-weight: 700;
+  text-align: left;
+  padding: 8.5pt 8.5pt;
+  vertical-align: middle;
+}
+
+table.cp-table tbody td {
+  padding: 9pt 8.5pt;
+  vertical-align: top;
+  border-bottom: 0.75pt solid var(--border-light);
+}
+
+table.cp-table.curriculum-table tbody tr:nth-child(even) {
+  background: var(--stripe);
+}
+
+.lab-title {
+  display: block;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 3pt;
+}
+
+.lab-duration {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 8.2pt;
+  color: var(--blue);
+  font-weight: 500;
+}
+
+/* Commitment Box (Page 3) */
+.commitment-box {
+  border: 1pt solid var(--ink);
+  border-left: 3.5pt solid var(--blue);
+  padding: 9.5pt 13pt;
+  margin: 6pt 0 11pt 0;
+  background: #ffffff;
+}
+
+.commitment-title {
+  font-family: var(--font-mono);
+  font-size: 8.5pt;
+  font-weight: 700;
+  color: var(--ink);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin: 0 0 6.5pt 0;
+}
+
+.commitment-box .prompt-list {
+  margin: 0;
+}
+
+.commitment-box .prompt-list li {
+  margin-bottom: 5.5pt;
+  font-size: 9.3pt;
+  line-height: 1.46;
+}
+
+.commitment-box .prompt-list li:last-child {
+  margin-bottom: 0;
+}
+
+/* Contact Table (Page 3) */
+table.contact-table {
+  margin: 6pt 0 9pt 0;
+}
+
+table.contact-table thead th,
+table.worksheet-table thead th {
+  padding: 7pt 9pt;
+}
+
+table.contact-table tbody td {
+  padding: 7pt 9pt;
+  font-size: 8.9pt;
+  line-height: 1.5;
+  border-bottom: 0.75pt solid var(--border-light);
+}
+
+table.contact-table a {
+  color: var(--body-ink);
+  text-decoration: none;
+}
+
+table.contact-table a:hover {
+  color: var(--blue);
+  text-decoration: underline;
+}
+
+/* Pilot Worksheet Table (Page 3) */
+.worksheet-heading {
+  font-size: 9.6pt;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 8pt 0 5pt 0;
+}
+
+table.worksheet-table {
+  margin: 0 0 9pt 0;
+  border: 0.75pt solid var(--border-light);
+}
+
+table.worksheet-table tbody td {
+  border: 0.75pt solid var(--border-light);
+  padding: 5.5pt 9pt;
+  height: 34pt;
+  vertical-align: top;
+}
+
+.field-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 7.7pt;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.38;
+}
+
+table.worksheet-table tbody td.checklist-row {
+  height: auto;
+  padding: 6.5pt 9pt;
+  font-size: 8.7pt;
+  color: var(--body-ink);
+  line-height: 1.45;
+}
+
+.chk-item {
+  display: inline-block;
+  margin-right: 9pt;
+  white-space: nowrap;
+}
+
+/* Bottom Dark Closing Banner (Page 3) */
+.cp-closing-banner {
+  background: var(--navy-dark);
+  padding: 10.5pt 16pt;
+  text-align: center;
+  margin-top: 8pt;
+}
+
+.cp-closing-kicker {
+  font-family: var(--font-mono);
+  font-size: 8pt;
+  color: var(--blue-light);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  margin: 0 0 5pt 0;
+}
+
+.cp-closing-title {
+  font-size: 9.5pt;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   PAGE FOOTER
+   ========================================================================== */
+.page-footer {
+  border-top: 0.75pt solid var(--border-subtle);
+  padding-top: 6pt;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 7.8pt;
+  color: var(--footer-gray);
+  margin-top: 10pt;
+}
+
+.page-footer .footer-mono {
+  font-family: var(--font-mono);
+}
+
+/* ==========================================================================
+   RESPONSIVE VIEWPORT SCALING
+   ========================================================================== */
+@media screen and (max-width: 860px) {
+  .document-stage {
+    padding: 14px 8px 40px;
+    gap: 16px;
+  }
+
+  .page {
+    width: 100%;
+    height: auto;
+    min-height: auto;
+    padding: 24px 18px 20px;
+    overflow: visible;
+  }
+
+  .cp-header {
+    flex-direction: column;
+  }
+
+  .cp-venue-box {
+    width: 100%;
+    flex: auto;
+    text-align: left;
+  }
+}
+
+/* ==========================================================================
+   PRINT / SAVE AS PDF (Exact 3-Page US Letter Output)
+   ========================================================================== */
+@page {
+  size: letter;
+  margin: 0;
+}
+
+@media print {
+  html, body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .no-print,
+  .doc-toolbar,
+  .edit-banner {
+    display: none !important;
+  }
+
+  .document-stage {
+    padding: 0 !important;
+    gap: 0 !important;
+    display: block !important;
+  }
+
+  .page,
+  body.single-page-mode .page {
+    display: flex !important;
+    width: 8.5in !important;
+    height: 11in !important;
+    min-height: 11in !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    outline: none !important;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+}

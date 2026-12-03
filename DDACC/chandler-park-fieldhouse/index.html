@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DDACC — Chandler Park Fieldhouse Partnership Packet | East Side Detroit Youth Lab</title>
+  <meta name="description" content="Chandler Park Fieldhouse & East Side Detroit Community Proposal: East Side Digital Game Dev, Visual Arts & Creative Tech Youth Lab by Detroit Digital Artist Convention & Conference (DDACC).">
+
+  <!-- Fonts matching the PDF (Inter + JetBrains Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="chandler.css">
+</head>
+<body>
+
+  <!-- ==================== VIEWER / EDITOR TOOLBAR (HIDDEN ON PRINT) ==================== -->
+  <header class="doc-toolbar no-print" role="banner">
+    <div class="toolbar-group">
+      <a href="/DDACC/" class="toolbar-brand" title="Back to DDACC Home">
+        <span>&larr; DDACC Home</span>
+        <span class="brand-tag">Chandler Park Packet</span>
+      </a>
+      <a href="/DDACC/mcc-library-proposal/" class="tb-btn" title="Switch to Macomb Community College Libraries Proposal">MCC Library Proposal &rarr;</a>
+      <span class="toolbar-sep" aria-hidden="true"></span>
+      <label for="pageSelect" style="position:absolute;width:1px;height:1px;overflow:hidden;">Jump to page</label>
+      <select id="pageSelect" class="tb-select" aria-label="Jump to packet page">
+        <option value="1">Page 1 — Proposal &amp; Founding Instructors</option>
+        <option value="2">Page 2 — Turnkey Benefits &amp; Curriculum</option>
+        <option value="3">Page 3 — Standards, Contact &amp; Pilot Worksheet</option>
+      </select>
+    </div>
+
+    <div class="toolbar-group">
+      <button type="button" id="prevPageBtn" class="tb-btn" title="Previous page">&lsaquo; Prev</button>
+      <span id="pageIndicator" class="tb-page-indicator">Page 1 / 3</span>
+      <button type="button" id="nextPageBtn" class="tb-btn" title="Next page">Next &rsaquo;</button>
+      <span class="toolbar-sep" aria-hidden="true"></span>
+      <button type="button" id="modeToggleBtn" class="tb-btn" title="Toggle between all pages or single page view">Single Page</button>
+      <button type="button" id="editToggleBtn" class="tb-btn" title="Click any text on the 3 pages to edit in place">Edit Text</button>
+      <button type="button" id="printBtn" class="tb-btn primary" title="Print or Save as 3-page Letter PDF">Print / Save PDF</button>
+    </div>
+  </header>
+
+  <div class="edit-banner no-print" role="status">
+    <strong>Edit Mode Active:</strong> Click any text directly on the 3 pages to revise copy or fill out the Pilot Worksheet. When ready, download your updated HTML or print to PDF.
+    <button type="button" id="downloadHtmlBtn" class="tb-btn primary" style="padding:4px 10px;">Download Updated HTML</button>
+    <button type="button" id="resetEditsBtn" class="tb-btn" style="background:#0c192c;color:#fff;padding:4px 10px;">Reset Edits</button>
+  </div>
+
+  <!-- ==================== 3-PAGE CHANDLER PARK PARTNERSHIP PACKET ==================== -->
+  <main class="document-stage" id="proposalDocument">
+
+    <!-- ==================== PAGE 1 ==================== -->
+    <section class="page is-current" id="page-1" data-page="1">
+      <div class="page-body">
+
+        <!-- Header Row -->
+        <div class="cp-header">
+          <div class="cp-brand">
+            <!-- Octagonal DDACC U+29B8 Emblem (Exact Vector Match) -->
+            <svg class="cp-emblem" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DDACC U+29B8 Octagon Emblem">
+              <!-- Outer octagon -->
+              <polygon points="30,4 70,4 96,30 96,70 70,96 30,96 4,70 4,30" fill="#ffffff" stroke="#0f172a" stroke-width="4.2"/>
+              <!-- Inner subtle octagon -->
+              <polygon points="32.5,10.5 67.5,10.5 89.5,32.5 89.5,67.5 67.5,89.5 32.5,89.5 10.5,67.5 10.5,32.5" fill="none" stroke="#94a3b8" stroke-width="1.3"/>
+              <!-- Inner circle -->
+              <circle cx="50" cy="48" r="20" fill="none" stroke="#2563eb" stroke-width="3.2"/>
+              <!-- Triangle -->
+              <polygon points="50,21 24,66 76,66" fill="none" stroke="#0f172a" stroke-width="3.6" stroke-linejoin="miter"/>
+              <!-- Triple diagonal slashes (U+29B8 aesthetic) -->
+              <line x1="34" y1="68" x2="66" y2="30" stroke="#2563eb" stroke-width="2.8" stroke-linecap="round"/>
+              <line x1="41" y1="71" x2="72" y2="34" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
+              <line x1="28" y1="63" x2="58" y2="27" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/>
+              <!-- Caption inside octagon -->
+              <text x="50" y="81.5" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0f172a">&gt;_ U+29B8</text>
+            </svg>
+
+            <div class="cp-brand-text">
+              <h1 class="brand-wordmark">DDACC</h1>
+              <p class="brand-sub">Detroit Digital Artist Convention &amp;<br>Conference</p>
+              <p class="brand-tag">The Love Collective &bull; East Side Detroit Youth &amp; Community Tech Initiative</p>
+            </div>
+          </div>
+
+          <div class="cp-venue-box">
+            <div class="venue-row"><strong>VENUE:</strong> CHANDLER PARK<br>FIELDHOUSE</div>
+            <div class="venue-row"><strong>ADDRESS:</strong> 12300 CHANDLER<br>PARK DR</div>
+            <div class="venue-row"><strong>PROGRAM FEE:</strong> $0.00 (100%<br>FREE)</div>
+          </div>
+        </div>
+
+        <hr class="cp-header-rule">
+
+        <!-- Hero Banner -->
+        <div class="cp-hero">
+          <p class="cp-hero-kicker">Chandler Park Fieldhouse &amp; East Side Detroit Community Proposal</p>
+          <h2 class="cp-hero-title">East Side Digital Game Dev, Visual Arts &amp; Creative Tech Youth Lab</h2>
+          <p class="cp-hero-desc">
+            Bringing free, hands-on video game design, digital illustration, and practical technology workshops directly to Detroit&rsquo;s East Side youth, young adults, and families at Chandler Park Fieldhouse.
+          </p>
+        </div>
+
+        <!-- Section 1 -->
+        <div class="cp-section-head">
+          <h2>1. Why Chandler Park Fieldhouse</h2>
+          <span class="sec-tag">[EAST_SIDE_IMPACT]</span>
+        </div>
+
+        <p>
+          <strong>Chandler Park Fieldhouse</strong> is a cornerstone for East Side Detroit recreation, athletics, and neighborhood pride. The <strong>Detroit Digital Artist Convention &amp; Conference (DDACC)</strong> proposes complementing the Fieldhouse&rsquo;s physical recreation programs with a free creative-technology and digital arts track.
+        </p>
+
+        <p>
+          Many East Side youth love video games, digital music, and visual art, yet rarely get to meet the artists and engineers who build them. Our volunteer team bridges that gap&mdash;showing local teens and young adults that they don&rsquo;t just have to consume games and apps; they can design, code, and build them right here in Detroit.
+        </p>
+
+        <!-- Section 2 -->
+        <div class="cp-section-head">
+          <h2>2. Metro Detroit Founding Instructors</h2>
+          <span class="sec-tag">[FACILITATOR_TEAM]</span>
+        </div>
+
+        <div class="instructor-entry">
+          <p class="instructor-name">Lumbros &ldquo;Lum&rdquo; Kourlos &mdash; Visual Arts &amp; Community Lead</p>
+          <p class="instructor-bio">
+            Metro Detroit visual artist, graphic designer, and real estate marketing professional with over a decade of local community engagement, specializing in mentoring aspiring Detroit artists and building positive community spaces.
+          </p>
+        </div>
+
+        <div class="instructor-entry">
+          <p class="instructor-name">Robert Matthew Pelloni &mdash; Game Dev &amp; Coding Lead</p>
+          <p class="instructor-bio">
+            Independent video game developer and systems architect (creator of <em>bob&rsquo;s game</em> and <em>HyperNexus</em>) with 20+ years of software engineering experience. Teaches youth how real games are built from the ground up using accessible, modern coding tools.
+          </p>
+        </div>
+
+        <div class="instructor-entry">
+          <p class="instructor-name">Haralambous &ldquo;Harry&rdquo; Kourlos &mdash; Operations, Logistics &amp; Youth Engagement Lead</p>
+          <p class="instructor-bio">
+            Local business and operations coordinator managing session flow, room readiness, parent and participant check-in, and positive, high-energy mentorship throughout every Fieldhouse workshop.
+          </p>
+        </div>
+
+      </div>
+
+      <footer class="page-footer">
+        <span class="footer-mono">drwxr-xr-x &nbsp;ddacc_love_collective &nbsp;chandler_park_detroit_mi</span>
+        <span>Page 1 of 3</span>
+      </footer>
+    </section>
+
+    <!-- ==================== PAGE 2 ==================== -->
+    <section class="page" id="page-2" data-page="2">
+      <div class="page-body">
+
+        <!-- Section 3 -->
+        <div class="cp-section-head first-on-page">
+          <h2>3. Turnkey Benefits for Fieldhouse Leadership</h2>
+          <span class="sec-tag">[ZERO_OVERHEAD]</span>
+        </div>
+
+        <ul class="prompt-list">
+          <li>
+            <span class="prompt-sym">&gt;_</span>
+            <span><strong>Zero Cost to the Fieldhouse or Families:</strong> All sessions are 100% free community volunteer workshops. No registration fees, equipment charges, or commercial sales ever take place.</span>
+          </li>
+          <li>
+            <span class="prompt-sym">&gt;_</span>
+            <span><strong>Self-Contained Tech Lab Setup:</strong> Our team brings our own demonstration laptops, HDMI cables, and interactive game builds. We only ask for access to a multipurpose room, tables and chairs, Wi-Fi, and an existing screen or wall space if available.</span>
+          </li>
+          <li>
+            <span class="prompt-sym">&gt;_</span>
+            <span><strong>Youth Safety &amp; Facility Respect:</strong> Our facilitators welcome full Detroit Parks &amp; Recreation and municipal background clearances (ICHAT) and operate strictly within Fieldhouse supervision, capacity, and clean-up protocols.</span>
+          </li>
+        </ul>
+
+        <!-- Section 4 -->
+        <div class="cp-section-head">
+          <h2>4. Fieldhouse Clinic Curriculum</h2>
+          <span class="sec-tag">[WORKSHOP_MODULES]</span>
+        </div>
+
+        <p>
+          Fieldhouse coordinators can launch with a single Saturday afternoon pilot clinic or establish a recurring bi-weekly or monthly Saturday creative-tech lab using any of the four modules below:
+        </p>
+
+        <table class="cp-table curriculum-table">
+          <thead>
+            <tr>
+              <th style="width: 24%;">Fieldhouse Clinic<br>Module</th>
+              <th style="width: 18%;">Age Group</th>
+              <th style="width: 33%;">Hands-On Workshop<br>Experience</th>
+              <th style="width: 25%;">Skill &amp;<br>Confidence<br>Outcome</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <span class="lab-title">Lab 1: Build Your First Video Game</span>
+                <span class="lab-duration">[90&ndash;120 Minutes]</span>
+              </td>
+              <td>Youth &amp; Teens<br>(Ages 11&ndash;18)</td>
+              <td>Live breakdown of how indie games work&mdash;character movement, level design, sound triggers, and modern AI-assisted prototyping with Robert Matthew Pelloni.</td>
+              <td>Youth test a playable indie game build and customize live game mechanics on screen.</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="lab-title">Lab 2: Digital Art, Streetwear &amp; Character Design</span>
+                <span class="lab-duration">[90 Minutes]</span>
+              </td>
+              <td>Youth, Teens &amp;<br>Young Adults</td>
+              <td>Step-by-step visual design session covering bold geometric emblems, character concepts, and digital illustration composition led by Lumbros Kourlos.</td>
+              <td>Participants create their own original digital logo, character art, or apparel graphic.</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="lab-title">Lab 3: Creative Careers &amp; Tech Pathways</span>
+                <span class="lab-duration">[90 Minutes]</span>
+              </td>
+              <td>High School &amp;<br>Young Adults<br>(16&ndash;24)</td>
+              <td>Practical roadmap on turning art, gaming, coding, and digital media skills into real freelance income, portfolios, and tech opportunities.</td>
+              <td>Personal portfolio starter plan and directory of free professional creative software.</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="lab-title">Lab 4: Community &amp; Senior Digital Confidence</span>
+                <span class="lab-duration">[60&ndash;90 Minutes]</span>
+              </td>
+              <td>Adults, Parents &amp;<br>Seniors</td>
+              <td>Friendly, jargon-free session helping families and seniors understand modern AI tools, protect against online scams, and organize everyday tasks safely.</td>
+              <td>Printed digital safety guide and hands-on confidence navigating smartphones and PCs.</td>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+
+      <footer class="page-footer">
+        <span class="footer-mono">drwxr-xr-x &nbsp;ddacc_love_collective &nbsp;chandler_park_detroit_mi</span>
+        <span>Page 2 of 3</span>
+      </footer>
+    </section>
+
+    <!-- ==================== PAGE 3 ==================== -->
+    <section class="page" id="page-3" data-page="3">
+      <div class="page-body">
+
+        <!-- Section 5 -->
+        <div class="cp-section-head first-on-page">
+          <h2>5. Operations, Safety &amp; Facility Standards</h2>
+          <span class="sec-tag">[FACILITY_STANDARDS]</span>
+        </div>
+
+        <div class="commitment-box">
+          <p class="commitment-title">Commitment to Chandler Park &amp; City of Detroit Standards</p>
+          <ul class="prompt-list">
+            <li>
+              <span class="prompt-sym">&gt;_</span>
+              <span><strong>100% Free &amp; Non-Commercial:</strong> Zero admission fees, zero product sales, and zero solicitation. Our sole purpose is community skill-building and youth mentorship.</span>
+            </li>
+            <li>
+              <span class="prompt-sym">&gt;_</span>
+              <span><strong>Drug-Free, Sober &amp; Positive Environment:</strong> All DDACC workshops uphold strict recreation center standards&mdash;fostering discipline, creativity, teamwork, and mutual respect.</span>
+            </li>
+            <li>
+              <span class="prompt-sym">&gt;_</span>
+              <span><strong>Background Screening &amp; Accountability:</strong> All facilitators are happy to complete City of Detroit Parks &amp; Recreation volunteer registration and Michigan ICHAT background checks prior to working with youth.</span>
+            </li>
+            <li>
+              <span class="prompt-sym">&gt;_</span>
+              <span><strong>Zero-Burden Room Turnaround:</strong> We arrive 20 minutes early to set up our demonstration stations, maintain orderly room flow, and leave the multipurpose room spotless at close.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Section 6 -->
+        <div class="cp-section-head">
+          <h2>6. Fieldhouse Coordination &amp; Contact Sheet</h2>
+          <span class="sec-tag">[DIRECT_CONTACT]</span>
+        </div>
+
+        <p>
+          Thank you for your leadership and commitment to the Chandler Park community. We welcome a brief 15-minute walk-through at the Fieldhouse&mdash;or a quick phone call&mdash;to review multipurpose room availability and schedule a free Saturday pilot workshop.
+        </p>
+
+        <table class="cp-table contact-table">
+          <thead>
+            <tr>
+              <th style="width: 50%;">DDACC Facilitator Team</th>
+              <th style="width: 50%;">Direct Contact &amp; Project Links</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <strong>Primary Contact:</strong> Lumbros &ldquo;Lum&rdquo; Kourlos<br>
+                <strong>Role:</strong> Co-Founder &amp; Visual Arts Lead, DDACC<br>
+                <strong>Co-Facilitators:</strong> Robert Matthew Pelloni &amp;<br>Haralambous Kourlos<br>
+                <strong>Service Area:</strong> Detroit East Side &amp; Macomb County
+              </td>
+              <td>
+                <strong>Phone:</strong> [Insert Phone Number]<br>
+                <strong>Email:</strong> [Insert Email Address]<br>
+                <strong>Tech Project Hub:</strong> <a href="https://hypernexus.site" target="_blank" rel="noopener">https://hypernexus.site</a><br>
+                <strong>Game Portfolio:</strong> <a href="https://bobsgame.com" target="_blank" rel="noopener">https://bobsgame.com</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p class="worksheet-heading">Chandler Park Fieldhouse Pilot Worksheet</p>
+
+        <table class="cp-table worksheet-table">
+          <thead>
+            <tr>
+              <th style="width: 50%;">Fieldhouse Administration Details</th>
+              <th style="width: 50%;">Pilot Session Scheduling Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="field-label">Fieldhouse Supervisor / Coordinator Name</span></td>
+              <td><span class="field-label">Preferred Pilot Lab (Lab 1, 2, 3, or 4)</span></td>
+            </tr>
+            <tr>
+              <td><span class="field-label">Direct Phone / City Email</span></td>
+              <td><span class="field-label">Target Saturday Date &amp; Time Window</span></td>
+            </tr>
+            <tr>
+              <td><span class="field-label">Volunteer Registration / ICHAT Contact</span></td>
+              <td><span class="field-label">Assigned Multipurpose Room &amp; Capacity</span></td>
+            </tr>
+            <tr>
+              <td colspan="2" class="checklist-row">
+                <strong>Multipurpose Room Setup Checklist:</strong> &nbsp;
+                <span class="chk-item">[ &nbsp; ] Folding Tables &amp; Chairs</span>
+                <span class="chk-item">[ &nbsp; ] Wall Outlets / Power Strips</span>
+                <span class="chk-item">[ &nbsp; ] Guest Wi-Fi</span>
+                <span class="chk-item">[ &nbsp; ] Monitor or Wall for Projection</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="cp-closing-banner">
+          <p class="cp-closing-kicker">&gt;_ Building East Side Creators &bull; Skills for the Next Generation</p>
+          <p class="cp-closing-title">Detroit Digital Artist Convention &amp; Conference (DDACC) &mdash; 12300 Chandler Park Dr, Detroit, MI 48213</p>
+        </div>
+
+      </div>
+
+      <footer class="page-footer">
+        <span class="footer-mono">drwxr-xr-x &nbsp;ddacc_love_collective &nbsp;chandler_park_detroit_mi</span>
+        <span>Page 3 of 3</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <script src="../editor.js"></script>
+</body>
+</html>

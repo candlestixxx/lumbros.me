@@ -543,6 +543,38 @@
             <span class="pill-label">PSYCH ARCHETYPES</span>
           </a>
 
+          <!-- Featured Community Hub: DDACC — Detroit Digital Artist Convention & Conference -->
+          <div class="menu-dropdown-wrapper">
+            <a href="/DDACC/" class="menu-pill-btn pill-games" style="border-color: rgba(34, 211, 238, 0.7); box-shadow: 0 0 16px rgba(34, 211, 238, 0.25);" title="Detroit Digital Artist Convention &amp; Conference (DDACC) — The Love Collective">
+              <span class="pill-icon">◈</span>
+              <span class="pill-label">DDACC // LOVE COLLECTIVE ▾</span>
+              <span class="pill-badge-play" style="background: linear-gradient(90deg, #22d3ee, #a855f7); color: #05070d;">LIVE</span>
+            </a>
+            <div class="menu-dropdown-flyout">
+              <a href="/DDACC/" class="flyout-link highlight-green">
+                <span class="flyout-icon">◈</span>
+                <div>
+                  <div class="flyout-title">DDACC FRONT PAGE &amp; OVERVIEW</div>
+                  <div class="flyout-sub">The Conference &amp; The Convention &bull; Detroit &amp; Macomb</div>
+                </div>
+              </a>
+              <a href="/DDACC/mcc-library-proposal/" class="flyout-link">
+                <span class="flyout-icon">📚</span>
+                <div>
+                  <div class="flyout-title">01. MCC LIBRARIES PROPOSAL (16 PAGES)</div>
+                  <div class="flyout-sub">AI, Safety &amp; Community &bull; Free 8-Week Series</div>
+                </div>
+              </a>
+              <a href="/DDACC/chandler-park-fieldhouse/" class="flyout-link">
+                <span class="flyout-icon">🎮</span>
+                <div>
+                  <div class="flyout-title">02. CHANDLER PARK FIELDHOUSE PACKET (3 PAGES)</div>
+                  <div class="flyout-sub">East Side Detroit Youth Game Dev &amp; Arts Lab</div>
+                </div>
+              </a>
+            </div>
+          </div>
+
           <!-- Private Pages Dropdown Hub -->
           <div class="menu-dropdown-wrapper">
             <a href="/private/" class="menu-pill-btn pill-private" title="Private Classified Vault &amp; Ciphers">
@@ -918,6 +950,230 @@
     </a>
   </nav>
   </div>
+
+  <!-- =========================================================================
+       FEATURED COMMUNITY HUB: DDACC — DETROIT DIGITAL ARTIST CONVENTION & CONFERENCE
+       Interactive 3D-Tilt Logo Banner Linking to /DDACC/ & Both Project Packets
+       ========================================================================= -->
+  <section id="ddacc-home-spotlight" class="terminal-section spectrum-layer" data-layer-seq="3" style="margin: 26px auto 34px; max-width: 1200px; padding: 0;">
+    <style>
+      #ddacc-home-spotlight .ddacc-spot-shell {
+        position: relative;
+        border-radius: 18px;
+        padding: 28px;
+        background:
+          radial-gradient(circle at 12% 18%, rgba(34, 211, 238, 0.14), transparent 44%),
+          radial-gradient(circle at 88% 82%, rgba(168, 85, 247, 0.16), transparent 46%),
+          linear-gradient(145deg, rgba(8, 10, 18, 0.96), rgba(14, 18, 32, 0.96));
+        border: 1px solid rgba(34, 211, 238, 0.38);
+        box-shadow: 0 20px 55px rgba(0, 0, 0, 0.55), 0 0 32px rgba(34, 211, 238, 0.14);
+        overflow: hidden;
+      }
+      #ddacc-home-spotlight .ddacc-spot-grid {
+        display: grid;
+        grid-template-columns: minmax(280px, 1.05fr) 1.15fr;
+        gap: 28px;
+        align-items: center;
+      }
+      #ddacc-home-spotlight .ddacc-logo-tilt-wrap {
+        perspective: 1000px;
+      }
+      #ddacc-home-spotlight .ddacc-logo-interactive {
+        position: relative;
+        display: block;
+        border-radius: 15px;
+        padding: 3px;
+        background: linear-gradient(125deg, #22d3ee, #a855f7, #2563eb);
+        box-shadow: 0 16px 44px rgba(0, 0, 0, 0.65), 0 0 28px rgba(34, 211, 238, 0.25);
+        transform-style: preserve-3d;
+        transition: transform 0.14s ease-out, box-shadow 0.25s ease;
+        text-decoration: none;
+        overflow: hidden;
+      }
+      #ddacc-home-spotlight .ddacc-logo-interactive:hover {
+        box-shadow: 0 22px 54px rgba(0, 0, 0, 0.78), 0 0 42px rgba(34, 211, 238, 0.45), 0 0 60px rgba(168, 85, 247, 0.3);
+      }
+      #ddacc-home-spotlight .ddacc-logo-frame {
+        position: relative;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #09080d;
+      }
+      #ddacc-home-spotlight .ddacc-logo-frame img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      #ddacc-home-spotlight .ddacc-logo-sheen {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.2s ease;
+        background: radial-gradient(circle 200px at var(--mx, 50%) var(--my, 50%), rgba(56, 248, 255, 0.28), rgba(168, 85, 247, 0.12) 45%, transparent 72%);
+      }
+      #ddacc-home-spotlight .ddacc-logo-interactive:hover .ddacc-logo-sheen {
+        opacity: 1;
+      }
+      #ddacc-home-spotlight .ddacc-enter-pill {
+        position: absolute;
+        right: 12px;
+        bottom: 12px;
+        background: rgba(7, 8, 13, 0.85);
+        border: 1px solid rgba(34, 211, 238, 0.55);
+        color: #38f8ff;
+        font-family: monospace;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        padding: 5px 11px;
+        border-radius: 999px;
+      }
+      #ddacc-home-spotlight .ddacc-kicker {
+        font-family: monospace;
+        font-size: 12px;
+        color: #38f8ff;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+      #ddacc-home-spotlight .ddacc-heading {
+        margin: 0 0 10px;
+        font-size: clamp(20px, 2.4vw, 27px);
+        line-height: 1.24;
+        color: #ffffff;
+        font-weight: 800;
+      }
+      #ddacc-home-spotlight .ddacc-copy {
+        margin: 0 0 14px;
+        font-size: 14.5px;
+        line-height: 1.62;
+        color: #cbd5e1;
+      }
+      #ddacc-home-spotlight .ddacc-mini-pillars {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+      #ddacc-home-spotlight .ddacc-mini-pillar {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        border-radius: 10px;
+        padding: 10px 12px;
+        font-size: 12.8px;
+        line-height: 1.5;
+        color: #cbd5e1;
+      }
+      #ddacc-home-spotlight .ddacc-mini-pillar strong {
+        display: block;
+        color: #ffffff;
+        margin-bottom: 3px;
+        font-size: 13px;
+      }
+      #ddacc-home-spotlight .ddacc-btn-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      #ddacc-home-spotlight .ddacc-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 9px 15px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: all 0.2s ease;
+      }
+      #ddacc-home-spotlight .ddacc-btn-primary {
+        background: linear-gradient(135deg, #06b6d4, #2563eb);
+        color: #ffffff;
+        border: 1px solid rgba(56, 248, 255, 0.55);
+      }
+      #ddacc-home-spotlight .ddacc-btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(6, 182, 212, 0.35);
+      }
+      #ddacc-home-spotlight .ddacc-btn-ghost {
+        background: rgba(168, 85, 247, 0.14);
+        color: #e9d5ff;
+        border: 1px solid rgba(192, 132, 252, 0.4);
+      }
+      #ddacc-home-spotlight .ddacc-btn-ghost:hover {
+        background: rgba(168, 85, 247, 0.28);
+        color: #ffffff;
+        transform: translateY(-2px);
+      }
+      @media (max-width: 860px) {
+        #ddacc-home-spotlight .ddacc-spot-grid,
+        #ddacc-home-spotlight .ddacc-mini-pillars {
+          grid-template-columns: 1fr;
+        }
+        #ddacc-home-spotlight .ddacc-spot-shell {
+          padding: 18px;
+        }
+      }
+    </style>
+
+    <div class="ddacc-spot-shell">
+      <div class="ddacc-spot-grid">
+        <div class="ddacc-logo-tilt-wrap">
+          <a href="/DDACC/" class="ddacc-logo-interactive" id="homeDdaccLogoCard" title="Enter DDACC — Detroit Digital Artist Convention &amp; Conference">
+            <div class="ddacc-logo-frame">
+              <img src="/DDACC/assets/ddacc-logo.jpg" alt="DDACC — Detroit Digital Artist Convention &amp; Conference — The Love Collective Interactive Logo">
+              <div class="ddacc-logo-sheen" aria-hidden="true"></div>
+              <span class="ddacc-enter-pill">&gt;_ ENTER LUMBROS.ME/DDACC &rarr;</span>
+            </div>
+          </a>
+        </div>
+
+        <div>
+          <div class="ddacc-kicker">[ COMMUNITY CREATIVE-TECH HUB // EST. 2026 ]</div>
+          <h2 class="ddacc-heading">Detroit Digital Artist Convention &amp; Conference (DDACC) &mdash; The Love Collective</h2>
+          <p class="ddacc-copy">
+            Founded by Detroit and Macomb County creators <strong>Lumbros &ldquo;Lum&rdquo; Kourlos</strong>, <strong>Robert Matthew Pelloni (&ldquo;Bob&rdquo;)</strong>, and <strong>Haralambous &ldquo;Harry&rdquo; Kourlos</strong>, DDACC is a grassroots creative-technology initiative and community skill hub designed to close the digital divide across Southeast Michigan.
+          </p>
+
+          <div class="ddacc-mini-pillars">
+            <div class="ddacc-mini-pillar">
+              <strong style="color:#38f8ff;">The Conference (Education)</strong>
+              Free, hands-on workshops at public libraries &amp; recreation centers teaching AI literacy, digital illustration, and indie game development.
+            </div>
+            <div class="ddacc-mini-pillar">
+              <strong style="color:#d8b4fe;">The Convention (Showcase)</strong>
+              Interactive art alleys, live digital painting battles, projection mapping, and underground electronic/AV showcases across Detroit.
+            </div>
+          </div>
+
+          <div class="ddacc-btn-row">
+            <a href="/DDACC/" class="ddacc-btn ddacc-btn-primary">Enter DDACC Hub &rarr;</a>
+            <a href="/DDACC/mcc-library-proposal/" class="ddacc-btn ddacc-btn-ghost">MCC Library Proposal</a>
+            <a href="/DDACC/chandler-park-fieldhouse/" class="ddacc-btn ddacc-btn-ghost">Chandler Park Packet</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var el = document.getElementById('homeDdaccLogoCard');
+        if (!el) return;
+        el.addEventListener('mousemove', function (e) {
+          var r = el.getBoundingClientRect();
+          var x = (e.clientX - r.left) / r.width;
+          var y = (e.clientY - r.top) / r.height;
+          el.style.transform = 'rotateX(' + ((0.5 - y) * 10).toFixed(2) + 'deg) rotateY(' + ((x - 0.5) * 12).toFixed(2) + 'deg) scale(1.015)';
+          el.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+          el.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+        });
+        el.addEventListener('mouseleave', function () {
+          el.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+        });
+      })();
+    </script>
+  </section>
 
   <!-- Section 1: Executive Summary -->
   <section id="executive-summary" class="terminal-section spectrum-layer" data-layer-seq="4"></div>
