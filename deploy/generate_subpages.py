@@ -19,13 +19,13 @@ HOMEPAGE_PATH = os.path.join(BASE_DIR, 'homepage.html')
 with open(HOMEPAGE_PATH, 'r', encoding='utf-8') as f:
     home = f.read()
 
-# Extract <style>...</style> block
-style_match = re.search(r'(<style>[\s\S]*?</style>)', home)
-styles = style_match.group(1) if style_match else ''
+# Extract main <style>...</style> block (largest style block, skipping small inline widget styles)
+style_matches = re.findall(r'(<style>[\s\S]*?</style>)', home)
+styles = max(style_matches, key=len) if style_matches else ''
 
-# Extract <script>...</script> block
-script_match = re.search(r'(<script>[\s\S]*?</script>)', home)
-scripts = script_match.group(1) if script_match else ''
+# Extract main <script>...</script> block (largest script block, skipping small inline widget scripts)
+script_matches = re.findall(r'(<script>[\s\S]*?</script>)', home)
+scripts = max(script_matches, key=len) if script_matches else ''
 
 # Extract ASCII Header
 header_match = re.search(r'(<header class="ascii-hero"[\s\S]*?</header>)', home)
